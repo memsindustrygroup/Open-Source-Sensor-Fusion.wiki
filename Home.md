@@ -4,4 +4,6 @@ The memsindustrygroup/Open-Source-Sensor-Fusion GitHub site is being initially p
 * Sensor fusion datasheet which provides an overview of the sensor fusion library capabilities, including electrical and computation metrics
 * Sensor fusion user guide
 * Basic tutorial information relating to sensor fusion
+The initial documentation will have a Freescale look and feel, because that is what we have on hand.  Eventually you can expect everything to be packaged under MIG's banner.
+
 
