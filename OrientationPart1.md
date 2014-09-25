@@ -40,66 +40,54 @@ Figure 4: Physical justification for terms in the rotation matrix
  <table>
   <tr>
    <td> 
-
 x<sub>e</sub> = x<sub>b</sub> cos(Y) - y<sub>b</sub> sin(Y)
-
    </td>
    <td> 
-
 (Eqn. 1)
-
    </td>
   </tr>
   <tr>
-   <td class="eqn"> 
-
+   <td> 
 y<sub>e</sub> = x<sub>b</sub> sin(Y) + y<sub>b</sub> cos(Y)
-
    </td>
-   <td class="eqnNum"> 
-
+   <td> 
 (Eqn. 2)
-
    </td>
   </tr>
   </table>
 
 In matrix form:
 
-  <table class="eqn">
+  <table>
   <tr>
-   <td class="eqn"> 
-
+   <td> 
 A<sub>earth</sub> = C(-&#968;) A<sub>body</sub>
-
    </td>
-   <td class="eqnNum"> 
-
+   <td> 
 (Eqn. 3)
-
    </td>
   </tr>
   </table>
 
 The inverse of which is:
 
-    <table class="eqn">
+  <table>
   <tr>
-   <td class="eqn">A<sub>body</sub> = C(&#968;) A<sub>earth</sub></td>
-   <td class=eqnNum>(Eqn. 4)</td>
+   <td>A<sub>body</sub> = C(&#968;) A<sub>earth</sub></td>
+   <td>(Eqn. 4)</td>
   </tr>
  </table> 
 
 where A<sub>earth</sub> and A<sub>body</sub> are of the form [x y]<sup>T</sup> and:
 
- <table class="eqn">
+ <table>
   <tr>
-   <td class="eqn">[![](images/image005.jpg)](images/image005.jpg)</td>
-   <td class="eqnNum">(Eqn. 5)</td>
+   <td>[![](images/image005.jpg)](images/image005.jpg)</td>
+   <td>(Eqn. 5)</td>
   </tr>
   <tr>
-   <td class="eqn">[![](images/image007.jpg)](images/image007.jpg)</td>
-   <td class="eqnNum">(Eqn. 6)</td>
+   <td>[![](images/image007.jpg)](images/image007.jpg)</td>
+   <td>(Eqn. 6)</td>
   </tr>
  </table> 
 
