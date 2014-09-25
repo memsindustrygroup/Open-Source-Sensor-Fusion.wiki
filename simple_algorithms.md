@@ -80,53 +80,47 @@ This algorithm combines accelerometer and magnetometer readings to compute orien
 	<p>This function utilizes BOTH acceleration and magnetic field measurments.  Because the two reference vectors are NOT colinear, this algorithm does not have the "blind spot" seen on the 3-axis computation in the previous section.
 	<P>The reference vectors for this algorithm are magnetic north and the gravity vector.  You can find the source for this function at [http://grepcode.com](http://grepcode.com), which offers convenient online browsing of the Android source.  That source is licensed under terms of the [Apache License](http://www.apache.org/licenses/LICENSE-2.0).  The listing below has been modified with additional (non-shaded) comments.
 <P>The basic approach is to take advantage of the fact that the cross product of two vectors is a third vector which is perpendicular to the first two.  A cross product of measured gravity and magnetic north give you east.  A second cross product of "East" and gravity gives us "North".  Components of the gravity, East and North vectors can be arranged to generate a rotation matrix which models the rotation between device and world frames of reference.<P>
-	<PRE class="code">
-public static boolean getRotationMatrix(float[] R, float[] I,
-         float[] gravity, float[] geomagnetic) {
-         float Ax = gravity[0];
-         float Ay = gravity[1];
-         float Az = gravity[2];
-         final float Ex = geomagnetic[0];
-         final float Ey = geomagnetic[1];
-         final float Ez = geomagnetic[2];
-</pre><pre>
-	 // the the cross product of magnetic vector and gravity to derive a basis
-	 // vector pointing East.
-</pre><pre class="code">
-         float Hx = Ey*Az - Ez*Ay;
-         float Hy = Ez*Ax - Ex*Az;
-         float Hz = Ex*Ay - Ey*Ax;
-</pre><pre>
-	// Normalize & check the new basis vector
-</pre><pre class="code">
-         final float normH = (float)Math.sqrt(Hx*Hx + Hy*Hy + Hz*Hz);
-         if (normH < 0.1f) {
-             // device is close to free fall (or in space?), or close to
-             // magnetic north pole. Typical values are  > 100.
-             return false;
+
+    public static boolean getRotationMatrix(float[] R, float[] I, float[] gravity, float[] geomagnetic) {
+        float Ax = gravity[0];
+        float Ay = gravity[1];
+        float Az = gravity[2];
+        final float Ex = geomagnetic[0];
+        final float Ey = geomagnetic[1];
+        final float Ez = geomagnetic[2];
+
+        // the the cross product of magnetic vector and gravity to derive a basis
+        // vector pointing East.
+        float Hx = Ey*Az - Ez*Ay;
+        float Hy = Ez*Ax - Ex*Az;
+        float Hz = Ex*Ay - Ey*Ax;
+
+        // Normalize & check the new basis vector
+        final float normH = (float)Math.sqrt(Hx*Hx + Hy*Hy + Hz*Hz);
+        if (normH < 0.1f) {
+                // device is close to free fall (or in space?), or close to
+                // magnetic north pole. Typical values are  > 100.
+                return false;
          }
          final float invH = 1.0f / normH;
          Hx *= invH;
          Hy *= invH;
          Hz *= invH;
-</pre><PRE>
+
 	// Now normalize the acceleration (assumed = gravity) vector
-</pre><pre class="code">
          final float invA = 1.0f / (float)Math.sqrt(Ax*Ax + Ay*Ay + Az*Az);
          Ax *= invA;
          Ay *= invA;
          Az *= invA;
-</pre><pre>
-	// A second cross product of the newly computed East and our measured gravity
-	// vector gives a north vector in the horizontal plane.
-</pre><pre class="code">
-         final float Mx = Ay*Hz - Az*Hy;
-         final float My = Az*Hx - Ax*Hz;
-         final float Mz = Ax*Hy - Ay*Hx;
-</pre><pre>
+
+        // A second cross product of the newly computed East and our measured gravity
+        // vector gives a north vector in the horizontal plane.
+        final float Mx = Ay*Hz - Az*Hy;
+        final float My = Az*Hx - Ax*Hz;
+        final float Mz = Ax*Hy - Ay*Hx;
+
 	// Now create a rotation matrix based upon the newly computed basis vectors
-</pre><pre class="code">
-         if (R != null) {
+        if (R != null) {
              if (R.length == 9) {
                  R[0] = Hx;     R[1] = Hy;     R[2] = Hz;
                  R[3] = Mx;     R[4] = My;     R[5] = Mz;
@@ -138,14 +132,12 @@ public static boolean getRotationMatrix(float[] R, float[] I,
                  R[12] = 0;     R[13] = 0;     R[14] = 0;    R[15] = 1;
              }
          }
- </pre><pre>
  	...
 	// Details of the inclination matrix have been omitted
-</pre><pre class="code">
         return true;
      }
-</PRE>
-	 <p>getRotationMatrix() will produce inaccurate results if linear acceleration is present (because accelerometers measure the sum of acceleration and gravity).  It will also produce inacurrate results if uncompensated magnetic interference is present in the magnetometer vector used as input.
+
+**getRotationMatrix()** will produce inaccurate results if linear acceleration is present (because accelerometers measure the sum of acceleration and gravity).  It will also produce inacurrate results if uncompensated magnetic interference is present in the magnetometer vector used as input.
 	 <p>And finally, remember that this algorithm references **magnetic** north.  Not the geographic north pole.
 
 </BODY>
