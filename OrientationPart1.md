@@ -78,9 +78,8 @@ where A<sub>earth</sub> and A<sub>body</sub> are of the form [x y]<sup>T</sup> a
  </table> 
 
 All other relationships included in this discussion can be similarly mapped to a diagram of the rotation. The analysis also extends naturally to three dimensions. If A<sub>earth</sub> and A<sub>body</sub> are of the form [x y z]<sup>T</sup>, then:
-
  <table><tr><td> 
-[![](images/image009.jpg)](images/image009.jpg)</td>
+![matrix equation](images/image009.jpg)</td>
    <td>(Eqn. 7)</td></tr>
   <tr><td> 
 [![](images/image011.jpg)](images/image011.jpg)
