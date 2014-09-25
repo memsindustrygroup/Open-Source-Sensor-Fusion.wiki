@@ -61,7 +61,7 @@ This document was extracted from the in-app documentation of the Freescale Senso
 			<BR>8 = KL46Z Standalone
 			<BR>All others reserved.
 
-		      	<BR>Contact [sfusion@freescale.com](mailto:sfusion@freescale.com) if you are interested in having another board added to this list.
+		      	<BR>Contact sfusion@freescale.com if you are interested in having another board added to this list.
 	</TD></TR>
 	<TR><TD>35</TD><TD>Packet END = 0x7E</TD><TD>None</TD></TR>
 </TABLE>
