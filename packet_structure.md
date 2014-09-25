@@ -113,7 +113,7 @@ If the "Enable debug packet display" checkbox in the preferences screen is check
 will display the following whenever a debug packet is received:
 
 * Embedded Software Version (corresponds to the THISBUILD macro value defined in proj_config.h of the Xtrinsic Sensor Fusion Library for Kinetis MCUs)
-*The number of system tick timer (SysTick) cycles which elapsed during the last sensor fusion calculation. Google "ARM SysTick" for details.
+* The number of system tick timer (SysTick) cycles which elapsed during the last sensor fusion calculation. Google "ARM SysTick" for details.
 * Which Freedom board created this data stream (from Packet type 1) 
 
 ### Packet Type 3: Angular Rate
