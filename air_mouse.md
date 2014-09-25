@@ -1,7 +1,5 @@
 <HTML>
 <HEAD>
-	<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
-<TITLE>Air Mouse</TITLE>
 </HEAD>
 <BODY>
 <center>
