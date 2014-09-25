@@ -17,6 +17,9 @@
 
 Assuming you have normalized your sensor readings, the following two equations hold:
 
+* u . v = cos α
+* n = u x v / (sin α) 
+
 Re-arranging these and reducing the result to Java code, you get the function:
 
     static public float axisAngle(float[] axis, float[] v1, float[] v2) {
@@ -34,7 +37,7 @@ Re-arranging these and reducing the result to Java code, you get the function:
 	return(angle); // Angle is in radians
     }
 
-	<P>The helper functions are:<P>
+The helper functions are:
 
     static public float dotProduct(float[] a, float[] b) {
 	// a and b are assumed to be the same length
@@ -64,8 +67,9 @@ Re-arranging these and reducing the result to Java code, you get the function:
     }
     static public void normalize(float[] vout, float[] vin) {
 	scalarMult(vout, vin, 1/norm(vin));
-    }
-	**Warnings:**
+    }	
+
+**Warnings:**
 
 The first issue above results from the fact that you have a single reference vector, which is insufficient to determine all possible orientations.  The second results from the fact that the cross product (Equation 2) of two co-linear terms is [0;0;0], which is pretty useless as an axis of rotation.  It derives from the same root cause: a single vector is insufficient to compute all possible orientations.  With a single vector, you can always find an orientation that introduces problems.
 
@@ -146,4 +150,3 @@ public static boolean getRotationMatrix(float[] R, float[] I,
 
 </BODY>
 </HTML>
-
