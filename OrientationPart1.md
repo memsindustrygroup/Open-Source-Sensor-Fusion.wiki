@@ -41,7 +41,7 @@ Figure 4: Physical justification for terms in the rotation matrix
   <tr>
    <td class="eqn"> 
 
-**x<sub>e</sub>**** = x<sub>b</sub> cos(Y) - y<sub>b</sub> sin(Y) **
+x<sub>e</sub> = x<sub>b</sub> cos(Y) - y<sub>b</sub> sin(Y)
 
    </td>
    <td class="eqnNum"> 
