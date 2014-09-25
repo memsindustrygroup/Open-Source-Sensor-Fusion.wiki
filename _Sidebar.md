@@ -8,3 +8,4 @@
   * [Simple 3 and 6 Axis Algorithms](simple_algorithms)
 * [Frequently Asked Questions](faqs)
 * [Packet structure for the template programs](packet_structure)
+* [Implementations](implementations)
