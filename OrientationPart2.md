@@ -1,7 +1,5 @@
 <HTML>
-	<HEAD>
-		<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
-<TITLE>Rotations and Orientation: Part 2</TITLE>
+<HEAD>
 </HEAD>
 <BODY>
 
@@ -409,7 +407,7 @@ If you've been paying attention, you will see that &alpha; is the rotation of **
 3.  Diversified Redundancy in the Measurement of Euler Angles Using Accelerometers and Magnetometers, Chirag Jagadish and Bor-Chin Chang, Proceedings of the 46<sup>th</sup> IEEE Conference on Decision and Control, Dec. 2007
 4.  [Euler Angles at Wikipedia](http://en.wikipedia.org/wiki/Euler_angles)
 5.  [Orientation Representations: Part 1](OrientationPart1)
-<p>Continue to [**Simple Algorithms**](algorithms).
+<p>Continue to [**Simple Algorithms**](simple_algorithms).
 <p>
 </body></html>
 
