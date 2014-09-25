@@ -5,6 +5,6 @@ The memsindustrygroup/Open-Source-Sensor-Fusion GitHub site is being initially p
 * Sensor fusion user guide
 * Basic tutorial information relating to sensor fusion
 
-The initial documentation will have a Freescale look and feel, because that is what we have on hand.  Eventually you can expect everything to be packaged under MIG's banner.  Freescale has a full ecosystem of tools in support of this fusion library at http://www.freescale.com/sensorfusion. We hope to see both industry and academia using and contributing to this ecosystem.
+Some of the initial documentation will have a Freescale look and feel, because that is what we have on hand.  Eventually you can expect everything to be packaged under MIG's banner.  Freescale has a full ecosystem of tools in support of this fusion library at http://www.freescale.com/sensorfusion. We hope to see both industry and academia using and contributing to this ecosystem.
 
 
