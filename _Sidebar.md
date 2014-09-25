@@ -1,5 +1,5 @@
 ![MIG logo](https://raw.githubusercontent.com/wiki/memsindustrygroup/Open-Source-Sensor-Fusion/MIGnewlogowebsite.jpg)
-* [Home](Home)
+* [Open Source Sensor Fusion Overview](Home)
 * [Portability Topics](Portability Topics)
 * Tutorials
   * [Basics of Orientation: Part 1](OrientationPart1)
