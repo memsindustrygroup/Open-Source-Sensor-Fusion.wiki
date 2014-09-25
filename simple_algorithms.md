@@ -23,7 +23,7 @@ Assuming you have normalized your sensor readings, the following two equations h
 Re-arranging these and reducing the result to Java code, you get the function:
 
     static public float axisAngle(float[] axis, float[] v1, float[] v2) {
-	assert(v1.length==3);
+        assert(v1.length==3);
 	assert(v2.length==3);
 	float [] cp  = new float[3]; // cross product
 	float [] nv1 = new float[3]; // normalized versoin of v1
