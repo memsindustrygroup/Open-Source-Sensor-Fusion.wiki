@@ -6,5 +6,5 @@
   * [Basics of Orientation: Part 2](OrientationPart2)
   * [How to do an air mouse](air_mouse)
   * [Simple 3 and 6 Axis Algorithms](simple_algorithms)
-* [Frequently Asked Questions](faqs]
+* [Frequently Asked Questions](faqs)
 * [Packet structure for the template programs](packet_structure)
