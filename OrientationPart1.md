@@ -1,7 +1,5 @@
 <HTML>
 <HEAD>
-	<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
-<TITLE>Rotations and Orientation: Part 1</TITLE>
 </HEAD>
 <BODY>
 
