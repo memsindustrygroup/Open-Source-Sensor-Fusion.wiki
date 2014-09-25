@@ -37,23 +37,10 @@ Figure 4: Physical justification for terms in the rotation matrix
 
  If you study Figure 4, you can see that the rotation angle, &#968;, is present in each of the 4 right triangles we added. Additionally, the hypotenuse of each triangle is either x<sub>b</sub> or y<sub>b</sub>. Given that information, we can see how to compute x<sub>e</sub> and y<sub>e</sub> from x<sub>b</sub> and y<sub>b</sub>:
 
- <table>
-  <tr>
-   <td> 
-x<sub>e</sub> = x<sub>b</sub> cos(Y) - y<sub>b</sub> sin(Y)
-   </td>
-   <td> 
-(Eqn. 1)
-   </td>
-  </tr>
-  <tr>
-   <td> 
-y<sub>e</sub> = x<sub>b</sub> sin(Y) + y<sub>b</sub> cos(Y)
-   </td>
-   <td> 
-(Eqn. 2)
-   </td>
-  </tr>
+ <table><tr><td>x<sub>e</sub> = x<sub>b</sub> cos(Y) - y<sub>b</sub> sin(Y)
+  </td><td>(Eqn. 1)</td></tr>
+  <tr><td>y<sub>e</sub> = x<sub>b</sub> sin(Y) + y<sub>b</sub> cos(Y)</td>
+  <td>(Eqn. 2)</td></tr>
   </table>
 
 In matrix form:
@@ -80,8 +67,7 @@ The inverse of which is:
 
 where A<sub>earth</sub> and A<sub>body</sub> are of the form [x y]<sup>T</sup> and:
 
- <table>
-  <tr>
+ <table><tr>
    <td>[![](images/image005.jpg)](images/image005.jpg)</td>
    <td>(Eqn. 5)</td>
   </tr>
@@ -93,47 +79,26 @@ where A<sub>earth</sub> and A<sub>body</sub> are of the form [x y]<sup>T</sup> a
 
 All other relationships included in this discussion can be similarly mapped to a diagram of the rotation. The analysis also extends naturally to three dimensions. If A<sub>earth</sub> and A<sub>body</sub> are of the form [x y z]<sup>T</sup>, then:
 
- <table>
-  <tr>
-   <td> 
-[![](images/image009.jpg)](images/image009.jpg)
-
-   </td>
-   <td> 
-(Eqn. 7)
-   </td>
-  </tr>
-  <tr>
-   <td> 
+ <table><tr><td> 
+[![](images/image009.jpg)](images/image009.jpg)</td>
+   <td>(Eqn. 7)</td></tr>
+  <tr><td> 
 [![](images/image011.jpg)](images/image011.jpg)
-   </td>
-   <td> 
-(Eqn. 8)
-   </td>
-  </tr>
+   </td><td>(Eqn. 8)</td></tr>
  </table> 
 
 We will use the three dimensional form in the remainder of this discussion. In both two and three dimensional cases, C(&#968;) and C(-&#968;) are known as _rotation matrices._
 
  Notice that C(&#968;) is the transpose of C(-&#968;), and vice-versa: C(&#968;)<sup>T</sup> = C(-&#968;). This is a special property of all rotation matrices. You can reverse the sense of rotation simply by taking the transpose of the original matrix.
 
- <table>
-  <tr>
-   <td> 
-C(&#968;) C(-&#968;) = I<sub>3x3</sub>
-   </td>
-   <td> 
-(Eqn. 9)
-   </td>
-  </tr>
+ <table><tr><td>C(&#968;) C(-&#968;) = I<sub>3x3</sub></td>
+   <td>(Eqn. 9)</td></tr>
  </table> 
 
  Where I<sub>3x3</sub> is simply the identity matrix:
 
- <table>
-  <tr>
-   <td> 
-[![](images/image013.jpg)
+ <table><tr><td> 
+![](images/image013.jpg)
    <td> 
 (Eqn. 10)
    </td>
