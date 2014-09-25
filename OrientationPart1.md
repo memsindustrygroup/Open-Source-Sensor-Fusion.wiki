@@ -297,142 +297,142 @@ Euler angles are sometimes sub-divided into &#8220;Tait-Bryan&#8221; angles (in 
 
  <table border="1" cellspacing="0" cellpadding="0">
   <tr>
-   <td width="108" valign="top"> 
+   <tdvalign="top"> 
 
 **Alpha**
 
    </td>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 **Angles**
 
    </td>
-   <td width="216" colspan="2" valign="top"> 
+   <tdcolspan="2" valign="top"> 
 
 **Comments**
 
    </td>
   </tr>
   <tr>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 YRP
 
    </td>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 &#968;-&#934;-&#952;
 
    </td>
-   <td width="108" rowspan="6" valign="top"> 
+   <td rowspan="6" valign="top"> 
 
 Tait-Bryan angles
 
 (AKA Nautical or Cardan angles)
 
    </td>
-   <td width="108" rowspan="12" valign="top"> 
+   <td rowspan="12" valign="top"> 
 
 All of these are sometimes referred to simply as &#8220;Euler Angles&#8221;
 
    </td>
   </tr>
   <tr>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 YPR
 
    </td>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 &#968;-&#952;-&#934;
 
    </td>
   </tr>
   <tr>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 PYR
 
    </td>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 &#952;-&#968;-&#934;
 
    </td>
   </tr>
   <tr>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 PRY
 
    </td>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 &#952;-&#934;-&#968;
 
    </td>
   </tr>
   <tr>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 RYP
 
    </td>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 &#934;-&#968;-&#952;
 
    </td>
   </tr>
   <tr>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 RPY
 
    </td>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 &#934;-&#952;-&#968;
 
    </td>
   </tr>
   <tr>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 RYR
 
    </td>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 &#934;-&#968;-&#934;
 
    </td>
-   <td width="108" rowspan="6" valign="top"> 
+   <td rowspan="6" valign="top"> 
 
 Proper Euler Angles
 
    </td>
   </tr>
   <tr>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 RPR
 
    </td>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 &#934;-&#952;-&#934;
 
    </td>
   </tr>
   <tr>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 PYP
 
    </td>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 &#952;-&#968;-&#952;
 
@@ -444,31 +444,31 @@ PYP
 PRP
 
    </td>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 &#952;-&#934;-&#952;
 
    </td>
   </tr>
   <tr>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 YRY
 
    </td>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 &#968;-&#934;-&#968;
 
    </td>
   </tr>
   <tr>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 YPY
 
    </td>
-   <td width="108" valign="top"> 
+   <td valign="top"> 
 
 &#968;-&#952;-&#968;
 
