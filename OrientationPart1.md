@@ -99,15 +99,15 @@ All other relationships included in this discussion can be similarly mapped to a
 [![](images/image009.jpg)](images/image009.jpg)
 
    </td>
-   <td class="eqnNum"> 
+   <td> 
 (Eqn. 7)
    </td>
   </tr>
   <tr>
-   <td class="eqn"> 
+   <td> 
 [![](images/image011.jpg)](images/image011.jpg)
    </td>
-   <td class="eqnNum"> 
+   <td> 
 (Eqn. 8)
    </td>
   </tr>
@@ -120,7 +120,7 @@ We will use the three dimensional form in the remainder of this discussion. In b
  <table>
   <tr>
    <td> 
-**C(&#968;) C(-&#968;) = I<sub>3x3</sub>**
+C(&#968;) C(-&#968;) = I<sub>3x3</sub>
    </td>
    <td> 
 (Eqn. 9)
@@ -145,7 +145,7 @@ This also implies that the inverse of a rotation matrix is simply its own transp
  <table>
   <tr>
    <td> 
-**C(&#968;)<sup>-1</sup> = C(&#968;)<sup>T</sup>**
+C(&#968;)<sup>-1</sup> = C(&#968;)<sup>T</sup>
    </td>
    <td> 
 (Eqn. 11)
@@ -172,17 +172,15 @@ x<sub>e</sub> = x<sub>b</sub> cos(&#952;) + z<sub>b</sub> sin(&#952;)
    <td> 
 z<sub>e</sub> = - x<sub>b</sub> sin(&#952;) + z<sub>b</sub> cos(&#952;)
    </td>
-   <td class="eqnNum"> 
-
+   <td> 
 (Eqn. 13)
-
    </td>
   </tr>
   <tr>
    <td> 
 A<sub>earth</sub> = C(-&#952;) A<sub>body</sub>
    </td>
-   <td class="eqnNum"> 
+   <td> 
 (Eqn. 14)
    </td>
   </tr>
@@ -190,7 +188,7 @@ A<sub>earth</sub> = C(-&#952;) A<sub>body</sub>
    <td> 
 A<sub>body</sub> = C(&#952;) A<sub>earth</sub>**<sup> </sup>
    </td>
-   <td class="eqnNum"> 
+   <td> 
 (Eqn. 15)
    </td>
   </tr>
@@ -205,12 +203,9 @@ A<sub>body</sub> = C(&#952;) A<sub>earth</sub>**<sup> </sup>
   <tr>
    <td> 
 [![](images/image018.jpg)](images/image018.jpg)
-
    </td>
-   <td class="eqnNum"> 
-
+   <td> 
 (Eqn. 17)
-
    </td>
   </tr>
  </table> 
@@ -221,72 +216,72 @@ and for rotations in the Z-Y (about the X axis) plane:
 
 Figure 6: The Y-Z plane illustrates rotation about the X axis
 
- <table class="eqn">
+ <table>
   <tr>
-   <td class="eqn"> 
+   <td> 
 
-**y<sub>e</sub> = y<sub>b</sub> cos(&#934;) - z<sub>b</sub> sin(&#934;)**
+y<sub>e</sub> = y<sub>b</sub> cos(&#934;) - z<sub>b</sub> sin(&#934;)
 
    </td>
-   <td class="eqnNum"> 
+   <td> 
 
 (Eqn. 18)
 
    </td>
   </tr>
   <tr>
-   <td class="eqn"> 
+   <td> 
 
-**z<sub>e</sub>**** = y<sub>b</sub> sin(&#934;) + z<sub>b</sub> cos(&#934;)**
+z<sub>e</sub> = y<sub>b</sub> sin(&#934;) + z<sub>b</sub> cos(&#934;)
 
    </td>
-   <td class="eqnNum"> 
+   <td> 
 
 (Eqn. 19)
 
    </td>
   </tr>
   <tr>
-   <td class="eqn"> 
+   <td> 
 
-**A<sub>earth</sub>**** = C(-&#934;) A<sub>body</sub>**
+A<sub>earth</sub> = C(-&#934;) A<sub>body</sub>
 
    </td>
-   <td class="eqnNum"> 
+   <td> 
 
 (Eqn. 20)
 
    </td>
   </tr>
   <tr>
-   <td class="eqn"> 
+   <td> 
 
-**A<sub>body</sub>**** = C(&#934;) A<sub>earth</sub>**
+A<sub>body</sub> = C(&#934;) A<sub>earth</sub>
 
    </td>
-   <td class="eqnNum"> 
+   <td> 
 
 (Eqn. 21)
 
    </td>
   </tr>
   <tr>
-   <td class="eqn"> 
+   <td> 
 
 [![](images/image021.jpg)
-   <td class="eqnNum"> 
+   <td> 
 
 (Eqn. 22)
 
    </td>
   </tr>
   <tr>
-   <td class="eqn"> 
+   <td> 
 
 [![](images/image023.jpg)](images/image023.jpg)
 
    </td>
-   <td class="eqnNum"> 
+   <td> 
 
 (Eqn. 23)
 
@@ -298,14 +293,14 @@ Phi, Theta and Psi (&#934;, &#952; and &#968;) rotations <u>in sequence</u> can 
 
 A rotation from earth by body frame about Z, then Y then X axes (the &#8220;aerospace&#8221; sequence) is represented by:
 
- <table class="eqn">
+ <table>
   <tr>
-   <td class="eqn"> 
+   <td> 
 
 [![](images/image025.jpg)](images/image025.jpg)
 
    </td>
-   <td class="eqnNum"> 
+   <td> 
 
 (Eqn. 24)
 
@@ -315,14 +310,14 @@ A rotation from earth by body frame about Z, then Y then X axes (the &#8220;aero
 
 The composite rotation matrix is computed simply by multiplying the three individual matrices in the specified order. Consistent with the discussion above, the inverse of this expression is:
 
- <table class="eqn">
+ <table>
   <tr>
-   <td class="eqn"> 
+   <td> 
 
 [![](images/image027.jpg)<a.
 
    </td>
-   <td class="eqnNum"> 
+   <td> 
 
 (Eqn. 25)
 
