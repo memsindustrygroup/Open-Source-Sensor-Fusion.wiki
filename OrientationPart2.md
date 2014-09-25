@@ -408,8 +408,8 @@ If you've been paying attention, you will see that &alpha; is the rotation of **
 2.  [Euler Angles](http://demonstrations.wolfram.com/EulerAngles/) from the [Wolfram Demonstrations Project](http://demonstrations.wolfram.com/) by Frederick W. Strauch
 3.  Diversified Redundancy in the Measurement of Euler Angles Using Accelerometers and Magnetometers, Chirag Jagadish and Bor-Chin Chang, Proceedings of the 46<sup>th</sup> IEEE Conference on Decision and Control, Dec. 2007
 4.  [Euler Angles at Wikipedia](http://en.wikipedia.org/wiki/Euler_angles)
-5.  [Orientation Representations: Part 1](/community/the-embedded-beat/blog/2012/10/29/orientation-representations-part-1), Michael Stanley at the Embedded Beat, October 2012
-<p>Continue to [**Algorithms**](algorithms.html).
+5.  [Orientation Representations: Part 1](OrientationPart1)
+<p>Continue to [**Simple Algorithms**](algorithms).
 <p>
 </body></html>
 
