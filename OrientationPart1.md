@@ -53,7 +53,7 @@ x<sub>e</sub> = x<sub>b</sub> cos(Y) - y<sub>b</sub> sin(Y)
   <tr>
    <td class="eqn"> 
 
-**y<sub>e</sub> = x<sub>b</sub> sin(Y) + y<sub>b</sub> cos(Y) **
+y<sub>e</sub> = x<sub>b</sub> sin(Y) + y<sub>b</sub> cos(Y)
 
    </td>
    <td class="eqnNum"> 
@@ -70,7 +70,7 @@ In matrix form:
   <tr>
    <td class="eqn"> 
 
-**A<sub>earth</sub>**** = C(-&#968;) A<sub>body</sub>**
+A<sub>earth</sub> = C(-&#968;) A<sub>body</sub>
 
    </td>
    <td class="eqnNum"> 
@@ -85,7 +85,7 @@ The inverse of which is:
 
     <table class="eqn">
   <tr>
-   <td class="eqn">**A<sub>body</sub>**** = C(&#968;) A<sub>earth</sub>**</td>
+   <td class="eqn">A<sub>body</sub> = C(&#968;) A<sub>earth</sub></td>
    <td class=eqnNum>(Eqn. 4)</td>
   </tr>
  </table> 
