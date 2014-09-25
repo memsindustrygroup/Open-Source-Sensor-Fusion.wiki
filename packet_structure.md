@@ -85,7 +85,6 @@ Bits 7:6 = RESERVED
 	</TD></TR>
 	<TR><TD>35</TD><TD>Packet END = 0x7E</TD><TD>None</TD></TR>
 </TABLE>
---------- Packet type 1 - Fusion Data ---------
 
 <P>The development board to controller protocol is a streaming data protocol (using RFCOMM).  Packets are delimited by inserting a special byte (0x7E) between packets.  This means that we must provide a means for transmitting 0x7E within the packet payload.  This is done on the transmission side by making the following substitutions:
 
@@ -109,8 +108,8 @@ The controller does the inverse mapping as the data stream is received.  Partial
 
 	<TR><TD>2n+5</TD><TD>Packet END = 0x7E</TD><TD>None</TD></TR>
 </TABLE>
-<center>Packet type 2 - Debug</center>
-<p>If the "Enable debug packet display" checkbox in the preferences screen is checked, then the Device view will display the following whenever a debug packet is received:
+
+If the "Enable debug packet display" checkbox in the preferences screen is checked, then the Device view will display the following whenever a debug packet is received:
 
 ### Packet Type 3: Angular Rate
 
@@ -126,7 +125,6 @@ This packet type is used to send angular rate values to the controller.  This vi
 	<TR><TD>12:11</TD><TD>Z</TD><TD>1 LSB = 872.66 micro-radians/sec (0.05 dps)</TD></TR>
 	<TR><TD>13</TD><TD>Packet END = 0x7E</TD><TD>None</TD></TR>
 </TABLE>
-<center>Packet type 3 - Angular Rate</center><P>
 
 ### Packet Type 4: Euler Angles
 
@@ -142,7 +140,6 @@ This packet type is used to send angular rate values to the controller.  This vi
 	<TR><TD>12:11</TD><TD>Z</TD><TD>1 LSB = 0.1 degree</TD></TR>
 	<TR><TD>13</TD><TD>Packet END = 0x7E</TD><TD>None</TD></TR>
 </TABLE>
-<center>Packet type 4 - Roll/Pitch/Compass</center><P>
 
 ### Packet Type 5: Altitude/Temperature
 
@@ -157,7 +154,6 @@ This packet type is used to send angular rate values to the controller.  This vi
 	<TR><TD>12:11</TD><TD>Temperature</TD><TD>1 LSB = 0.01 C</TD></TR>
 	<TR><TD>13</TD><TD>Packet END = 0x7E</TD><TD>None</TD></TR>
 </TABLE>
-<center>Packet type 5 - Altitude &amp; Temperature</center><P>
 
 ### Packet Type 6: Magnetic Packet
 
