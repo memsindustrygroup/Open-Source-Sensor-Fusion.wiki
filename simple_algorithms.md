@@ -1,7 +1,5 @@
 <HTML>
 <HEAD>
-	<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
-<TITLE>3-axis and 6-axis Algorithms</TITLE>
 </HEAD>
 <BODY>
 
@@ -78,10 +76,12 @@ The first issue above results from the fact that you have a single reference vec
 This algorithm combines accelerometer and magnetometer readings to compute orientation.  Depending upon your selection of board/software, this algorithm may be computed locally on your Android device or it may be computed locally using Freescale's fusion library.
 	<P>The 6-axis algorithm used is Android's standard [getRotationMatrix()](http://developer.android.com/reference/android/hardware/SensorManager.html#getRotationMatrix(float[], float[], float[], float[])) helper function.  By helper function, we mean that getRotationMatrix() does not read sensor values directly.  You must supply the measurements yourself.  This allows us to run the same computation using the native sensors on your Android device as well as sensors residing on Freescale sensor fusion demo boards.
 	<p>This function utilizes BOTH acceleration and magnetic field measurments.  Because the two reference vectors are NOT colinear, this algorithm does not have the "blind spot" seen on the 3-axis computation in the previous section.
-	<P>The reference vectors for this algorithm are magnetic north and the gravity vector.  You can find the source for this function at [http://grepcode.com](http://grepcode.com), which offers convenient online browsing of the Android source.  That source is licensed under terms of the [Apache License](http://www.apache.org/licenses/LICENSE-2.0).  The listing below has been modified with additional (non-shaded) comments.
-<P>The basic approach is to take advantage of the fact that the cross product of two vectors is a third vector which is perpendicular to the first two.  A cross product of measured gravity and magnetic north give you east.  A second cross product of "East" and gravity gives us "North".  Components of the gravity, East and North vectors can be arranged to generate a rotation matrix which models the rotation between device and world frames of reference.<P>
+	<P>The reference vectors for this algorithm are magnetic north and the gravity vector.  You can find the source for this function at [http://grepcode.com](http://grepcode.com), which offers convenient online browsing of the Android source.  That source is licensed under terms of the [Apache License](http://www.apache.org/licenses/LICENSE-2.0).  The listing below has been modified with additional comments.
 
-    public static boolean getRotationMatrix(float[] R, float[] I, float[] gravity, float[] geomagnetic) {
+The basic approach is to take advantage of the fact that the cross product of two vectors is a third vector which is perpendicular to the first two.  A cross product of measured gravity and magnetic north give you east.  A second cross product of "East" and gravity gives us "North".  Components of the gravity, East and North vectors can be arranged to generate a rotation matrix which models the rotation between device and world frames of reference.<P>
+
+    public static boolean getRotationMatrix(float[] R, float[] I, 
+            float[] gravity, float[] geomagnetic) {
         float Ax = gravity[0];
         float Ay = gravity[1];
         float Az = gravity[2];
@@ -107,11 +107,11 @@ This algorithm combines accelerometer and magnetometer readings to compute orien
          Hy *= invH;
          Hz *= invH;
 
-	// Now normalize the acceleration (assumed = gravity) vector
-         final float invA = 1.0f / (float)Math.sqrt(Ax*Ax + Ay*Ay + Az*Az);
-         Ax *= invA;
-         Ay *= invA;
-         Az *= invA;
+        // Now normalize the acceleration (assumed = gravity) vector
+        final float invA = 1.0f / (float)Math.sqrt(Ax*Ax + Ay*Ay + Az*Az);
+        Ax *= invA;
+        Ay *= invA;
+        Az *= invA;
 
         // A second cross product of the newly computed East and our measured gravity
         // vector gives a north vector in the horizontal plane.
