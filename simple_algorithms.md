@@ -17,8 +17,7 @@
 	<P>Assuming you have normalized your sensor readings, the following two equations hold:
 
 	<P>Re-arranging these and reducing the result to Java code, you get the function:
-	<pre class="code">
-static public float axisAngle(float[] axis, float[] v1, float[] v2) {
+    static public float axisAngle(float[] axis, float[] v1, float[] v2) {
 	assert(v1.length==3);
 	assert(v2.length==3);
 	float [] cp  = new float[3]; // cross product
@@ -31,12 +30,11 @@ static public float axisAngle(float[] axis, float[] v1, float[] v2) {
 	computeCrossProduct(cp, nv1, nv2);
 	normalize(axis, cp);
 	return(angle); // Angle is in radians
-}
-</pre>
+    }
 
 	<P>The helper functions are:<P>
-	<PRE class="code">
-static public float dotProduct(float[] a, float[] b) {
+
+    static public float dotProduct(float[] a, float[] b) {
 	// a and b are assumed to be the same length
 	assert(a.length==b.length);
 	float dp = 0;
@@ -44,16 +42,16 @@ static public float dotProduct(float[] a, float[] b) {
 		dp = dp + a[i]*b[i];
 	}
 	return(dp);
-}
-static public void computeCrossProduct(float[] cp, float[] a, float[] b) {
+    }
+    static public void computeCrossProduct(float[] cp, float[] a, float[] b) {
 	// a and b are assumed to be 3x1 vectors
 	assert(a.length==3);
 	assert(b.length==3);
 	cp[0] = a[1]*b[2]-a[2]*b[1];
 	cp[1] = a[2]*b[0]-a[0]*b[2];
 	cp[2] = a[0]*b[1]-a[1]*b[0];
-}
-static public float norm(float[] v) {
+    }
+    static public float norm(float[] v) {
 	int n = v.length;
 	float norm = 0;
 	for (int i = 0; i < n; i++) {
@@ -61,14 +59,12 @@ static public float norm(float[] v) {
 	}
 	norm = (float) Math.sqrt(norm);
 	return(norm);
-}
-static public void normalize(float[] vout, float[] vin) {
+    }
+    static public void normalize(float[] vout, float[] vin) {
 	scalarMult(vout, vin, 1/norm(vin));
-}
-</PRE>
-	**Warnings:
+    }
+	**Warnings:**
 
-**
 The first issue above results from the fact that you have a single reference vector, which is insufficient to determine all possible orientations.  The second results from the fact that the cross product (Equation 2) of two co-linear terms is [0;0;0], which is pretty useless as an axis of rotation.  It derives from the same root cause: a single vector is insufficient to compute all possible orientations.  With a single vector, you can always find an orientation that introduces problems.
 
 ## <a id="sixam">6-Axis getRotationMatrix()</a>
