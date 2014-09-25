@@ -1,7 +1,5 @@
 <HTML>
 <HEAD>
-	<LINK REL=StyleSheet HREF="style.css" TYPE="text/css" MEDIA=screen>
-<TITLE>Packet Structure</TITLE>
 </HEAD>
 <BODY>
 
@@ -38,25 +36,16 @@ This document was extracted from the in-app documentation of the Freescale Senso
 		<TD>
 		Bit field with the following bit definitions:
 
-Bits 3:0 = 0x1 = quaternion is derived from accel only
-
-Bits 3:0 = 0x2 = quaternion is derived from mag/accel algorithm
-
-Bits 3:0 = 0x3 = quaternion is derived from gyro only algorithm
-
-Bits 3:0 = 0x4 = quaternion is derived from accel/gyro algorithm
-
-Bits 3:0 = 0x6 = quaternion is derived from 2D magnetometer only algorithm
-
-Bits 3:0 = 0x8 = quaternion is derived from 9-axis mag/accel/gyro algorithm
-
-Bits 3:0 = all other values are reserved
-
-Bits 5:4 = 00 = Data is NED Frame of Reference
-
-Bits 5:4 = 01 = Data is Android Frame of Reference
-
-Bits 5:4 = 10 = Data is Windows Frame of Reference
+* Bits 3:0 = 0x1 = quaternion is derived from accel only
+* Bits 3:0 = 0x2 = quaternion is derived from mag/accel algorithm
+* Bits 3:0 = 0x3 = quaternion is derived from gyro only algorithm
+* Bits 3:0 = 0x4 = quaternion is derived from accel/gyro algorithm
+* Bits 3:0 = 0x6 = quaternion is derived from 2D magnetometer only algorithm
+* Bits 3:0 = 0x8 = quaternion is derived from 9-axis mag/accel/gyro algorithm
+* Bits 3:0 = all other values are reserved
+* Bits 5:4 = 00 = Data is NED Frame of Reference
+* Bits 5:4 = 01 = Data is Android Frame of Reference
+* Bits 5:4 = 10 = Data is Windows Frame of Reference
 
 Bits 5:4 = 11 = RESERVED
 
@@ -64,24 +53,15 @@ Bits 7:6 = RESERVED
 	</TD></TR>
 	<TR><TD>34</TD><TD>Board ID</TD><TD>
 			Numeric field with the following possible values:
-
-			0 = Xtrinsic Windows 8 Sensor Platform Rev 0.5
-
-			1 = FRDM-KL25Z with Freescale Sensor Shield
-
-			2 = FRDM-K20D50M with Freescale Sensor Shield
-
-			4 = FRDM-KL26Z with Freescale Sensor Shield
-
-			5 = FRDM-K64F with Freescale Sensor Shield
-
-			6 = RESERVED
-
-			7 = KL46Z
-
-			8 = KL46Z Standalone
-
-			All others reserved.
+			* 0 = Xtrinsic Windows 8 Sensor Platform Rev 0.5
+			* 1 = FRDM-KL25Z with Freescale Sensor Shield
+			* 2 = FRDM-K20D50M with Freescale Sensor Shield
+			* 4 = FRDM-KL26Z with Freescale Sensor Shield
+			* 5 = FRDM-K64F with Freescale Sensor Shield
+			* 6 = RESERVED
+			* 7 = KL46Z
+			* 8 = KL46Z Standalone
+			* All others reserved.
 
 		      	Contact [sfusion@freescale.com](mailto:sfusion@freescale.com) if you are interested in having another board added to this list.
 	</TD></TR>
