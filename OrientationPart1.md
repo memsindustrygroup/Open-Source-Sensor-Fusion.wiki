@@ -488,7 +488,7 @@ A full discussion of Euler angles is beyond the scope of this article. But some 
 
 If you define a &#8220;reference orientation&#8221; for any object, then you can define its current orientation as some rotation relative to that reference. Tracking orientation over time is then equivalent to tracking rotation from that reference over time. Because Euler angles are relatively easy to visualize, they enjoyed early popularity in a number of fields. 
 
-Rotation matrices don&#8217;t require a master&#8217;s degree to be able to use them. Anyone with a college freshman geometry class under their belt can figure them out. They don&#8217;t have the ambiguities associated with Euler angles, and can be found at the heart of many algorithms. But you need 9 numbers for each rotation in this form. That can chew up a lot of storage. A better representation is the &#8220;quaternion&#8221;, which is explored in <a href="OrientationPart2.html">Representing Orientation: Part 2](images/image027.jpg).
+Rotation matrices don&#8217;t require a master&#8217;s degree to be able to use them. Anyone with a college freshman geometry class under their belt can figure them out. They don&#8217;t have the ambiguities associated with Euler angles, and can be found at the heart of many algorithms. But you need 9 numbers for each rotation in this form. That can chew up a lot of storage. A better representation is the &#8220;quaternion&#8221;, which is explored in [**Rotations and Orientation: Part 2**](OrientationPart2.md).
 
 ## References:
 
@@ -496,7 +496,6 @@ Rotation matrices don&#8217;t require a master&#8217;s degree to be able to use 
 2.  [Euler Angles](http://demonstrations.wolfram.com/EulerAngles/) from the [Wolfram Demonstrations Project](http://demonstrations.wolfram.com/) by Frederick W. Strauch
 3.  Diversified Redundancy in the Measurement of Euler Angles Using Accelerometers and Magnetometers, Chirag Jagadish and Bor-Chin Chang, Proceedings of the 46<sup>th</sup> IEEE Conference on Decision and Control, Dec. 2007
 4.  [Euler Angles at Wikipedia](http://en.wikipedia.org/wiki/Euler_angles)
-<p>Continue to [**Rotations and Orientation: Part 2**](OrientationPart2.html).
+<p>Continue to [**Rotations and Orientation: Part 2**](OrientationPart2.md).
 <p>
 </body></html>
-
