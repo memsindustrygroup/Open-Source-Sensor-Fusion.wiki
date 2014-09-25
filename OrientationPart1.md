@@ -37,14 +37,14 @@ Figure 4: Physical justification for terms in the rotation matrix
 
  If you study Figure 4, you can see that the rotation angle, &#968;, is present in each of the 4 right triangles we added. Additionally, the hypotenuse of each triangle is either x<sub>b</sub> or y<sub>b</sub>. Given that information, we can see how to compute x<sub>e</sub> and y<sub>e</sub> from x<sub>b</sub> and y<sub>b</sub>:
 
- <table class="eqn">
+ <table>
   <tr>
-   <td class="eqn"> 
+   <td> 
 
 x<sub>e</sub> = x<sub>b</sub> cos(Y) - y<sub>b</sub> sin(Y)
 
    </td>
-   <td class="eqnNum"> 
+   <td> 
 
 (Eqn. 1)
 
@@ -66,7 +66,7 @@ y<sub>e</sub> = x<sub>b</sub> sin(Y) + y<sub>b</sub> cos(Y)
 
 In matrix form:
 
-    <table class="eqn">
+  <table class="eqn">
   <tr>
    <td class="eqn"> 
 
