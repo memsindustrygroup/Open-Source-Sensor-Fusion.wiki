@@ -93,29 +93,22 @@ where A<sub>earth</sub> and A<sub>body</sub> are of the form [x y]<sup>T</sup> a
 
 All other relationships included in this discussion can be similarly mapped to a diagram of the rotation. The analysis also extends naturally to three dimensions. If A<sub>earth</sub> and A<sub>body</sub> are of the form [x y z]<sup>T</sup>, then:
 
- <table class="eqn">
+ <table>
   <tr>
-   <td class="eqn"> 
-
+   <td> 
 [![](images/image009.jpg)](images/image009.jpg)
 
    </td>
    <td class="eqnNum"> 
-
 (Eqn. 7)
-
    </td>
   </tr>
   <tr>
    <td class="eqn"> 
-
 [![](images/image011.jpg)](images/image011.jpg)
-
    </td>
    <td class="eqnNum"> 
-
 (Eqn. 8)
-
    </td>
   </tr>
  </table> 
@@ -124,49 +117,38 @@ We will use the three dimensional form in the remainder of this discussion. In b
 
  Notice that C(&#968;) is the transpose of C(-&#968;), and vice-versa: C(&#968;)<sup>T</sup> = C(-&#968;). This is a special property of all rotation matrices. You can reverse the sense of rotation simply by taking the transpose of the original matrix.
 
- <table class="eqn">
+ <table>
   <tr>
-   <td class="eqn"> 
-
+   <td> 
 **C(&#968;) C(-&#968;) = I<sub>3x3</sub>**
-
    </td>
-   <td class="eqnNum"> 
-
+   <td> 
 (Eqn. 9)
-
    </td>
   </tr>
  </table> 
 
  Where I<sub>3x3</sub> is simply the identity matrix:
 
- <table class="eqn">
+ <table>
   <tr>
-   <td class="eqn"> 
-
+   <td> 
 [![](images/image013.jpg)
-   <td class="eqnNum"> 
-
+   <td> 
 (Eqn. 10)
-
    </td>
   </tr>
  </table> 
 
 This also implies that the inverse of a rotation matrix is simply its own transpose:
 
- <table class="eqn">
+ <table>
   <tr>
-   <td class="eqn"> 
-
+   <td> 
 **C(&#968;)<sup>-1</sup> = C(&#968;)<sup>T</sup>**
-
    </td>
-   <td class="eqnNum"> 
-
+   <td> 
 (Eqn. 11)
-
    </td>
   </tr>
  </table> 
@@ -177,24 +159,18 @@ Similar relationships hold for rotations in the X-Z (about the Y axis) plane:
 
 Figure 5: The X-Z plane illustrates rotation about the Y axis
 
- <table class="eqn">
+ <table>
   <tr>
-   <td class="eqn"> 
-
-**x<sub>e</sub>**** = x<sub>b</sub> cos(&#952;) + z<sub>b</sub> sin(&#952;)**
-
+   <td> 
+x<sub>e</sub> = x<sub>b</sub> cos(&#952;) + z<sub>b</sub> sin(&#952;)
    </td>
-   <td class="eqnNum"> 
-
+   <td> 
 (Eqn. 12)
-
    </td>
   </tr>
   <tr>
-   <td class="eqn"> 
-
-**z<sub>e</sub>**** = - x<sub>b</sub> sin(&#952;) + z<sub>b</sub> cos(&#952;)**
-
+   <td> 
+z<sub>e</sub> = - x<sub>b</sub> sin(&#952;) + z<sub>b</sub> cos(&#952;)
    </td>
    <td class="eqnNum"> 
 
@@ -203,44 +179,31 @@ Figure 5: The X-Z plane illustrates rotation about the Y axis
    </td>
   </tr>
   <tr>
-   <td class="eqn"> 
-
-**A<sub>earth</sub>**** = C(-&#952;) A<sub>body</sub>**
-
+   <td> 
+A<sub>earth</sub> = C(-&#952;) A<sub>body</sub>
    </td>
    <td class="eqnNum"> 
-
 (Eqn. 14)
-
    </td>
   </tr>
   <tr>
-   <td class="eqn"> 
-
-**A<sub>body</sub>**** = C(&#952;) A<sub>earth</sub>**<sup> </sup>
-
+   <td> 
+A<sub>body</sub> = C(&#952;) A<sub>earth</sub>**<sup> </sup>
    </td>
    <td class="eqnNum"> 
-
 (Eqn. 15)
-
    </td>
   </tr>
   <tr>
-   <td class="eqn"> 
-
+   <td> 
 [![](images/image016.jpg)](images/image016.jpg)
-
    </td>
-   <td class="eqnNum"> 
-
+   <td> 
 (Eqn. 16)
-
    </td>
   </tr>
   <tr>
-   <td class="eqn"> 
-
+   <td> 
 [![](images/image018.jpg)](images/image018.jpg)
 
    </td>
