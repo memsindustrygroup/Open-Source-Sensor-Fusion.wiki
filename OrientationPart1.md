@@ -19,19 +19,19 @@ Figure 1: Local earth versus the body frame
 
 Let&#8217;s arbitrarily choose the phone screen X,Y coordinate system as our rotating frame of reference for this discussion. You can intuitively see that any X,Y point (Z assumed zero) on the phone screen will map to some X, Y, Z point in the earth frame of reference. It is also clear that the Cartesian axes in the phone (or body) frame of reference will only rarely align themselves with the local earth frame axes. Since the position offset, R, doesn&#8217;t affect orientation, we can collapse the figure down to:
 
-[![](images/image002.jpg)](images/image002.jpg)
+![phone rotating in space](images/image002.jpg)
 
 Figure 2: Using a common origin for both earth and body frames
 
  Now let&#8217;s remove the phone from the picture and focus just on points in the X-Y plane. The figure below shows the earth frame rotated into the body frame by an angle Psi (&#968;).
 
-[![](images/image003.jpg)](images/image003.jpg)
+![rotation earth into body](images/image003.jpg)
 
 Figure 3: The X-Y plane illustrates rotation from earth into body frame about the Z axis
 
  You probably first saw a figure like this in your high school geometry or trig course. It allows us to map any point &#8220;A&#8221; in any standard X,Y Cartesian system to any other X,Y Cartesian system, which is rotated from it by some angle Psi (&#968;), with a simple linear transformation. To see how, let&#8217;s deconstruct that figure using a number of right triangles.
 
-[![](images/image004.jpg)](images/image004.jpg)
+![physical justification for terms](images/image004.jpg)
 
 Figure 4: Physical justification for terms in the rotation matrix
 
@@ -68,11 +68,11 @@ The inverse of which is:
 where A<sub>earth</sub> and A<sub>body</sub> are of the form [x y]<sup>T</sup> and:
 
  <table><tr>
-   <td>[![](images/image005.jpg)](images/image005.jpg)</td>
+   <td>![](images/image005.jpg)</td>
    <td>(Eqn. 5)</td>
   </tr>
   <tr>
-   <td>[![](images/image007.jpg)](images/image007.jpg)</td>
+   <td>![](images/image007.jpg)</td>
    <td>(Eqn. 6)</td>
   </tr>
  </table> 
@@ -119,7 +119,7 @@ C(&#968;)<sup>-1</sup> = C(&#968;)<sup>T</sup>
 
 Similar relationships hold for rotations in the X-Z (about the Y axis) plane:
 
-[![](images/image014.jpg)](images/image014.jpg)
+![rotation about the Y axis](images/image014.jpg)
 
 Figure 5: The X-Z plane illustrates rotation about the Y axis
 
@@ -176,7 +176,7 @@ A<sub>body</sub> = C(&#952;) A<sub>earth</sub>**<sup> </sup>
 
 and for rotations in the Z-Y (about the X axis) plane:
 
-[![](images/image019.jpg)](images/image019.jpg)
+![rotation about the X axis](images/image019.jpg)
 
 Figure 6: The Y-Z plane illustrates rotation about the X axis
 
@@ -232,7 +232,7 @@ A<sub>body</sub> = C(&#934;) A<sub>earth</sub>
   <tr>
    <td> 
 
-[![](images/image021.jpg)
+![](images/image021.jpg)
    <td> 
 
 (Eqn. 22)
@@ -242,7 +242,7 @@ A<sub>body</sub> = C(&#934;) A<sub>earth</sub>
   <tr>
    <td> 
 
-[![](images/image023.jpg)](images/image023.jpg)
+![](images/image023.jpg)
 
    </td>
    <td> 
@@ -261,7 +261,7 @@ A rotation from earth by body frame about Z, then Y then X axes (the &#8220;aero
   <tr>
    <td> 
 
-[![](images/image025.jpg)](images/image025.jpg)
+![](images/image025.jpg)
 
    </td>
    <td> 
@@ -278,7 +278,7 @@ The composite rotation matrix is computed simply by multiplying the three indivi
   <tr>
    <td> 
 
-[![](images/image027.jpg)<a.
+![](images/image027.jpg)
 
    </td>
    <td> 
