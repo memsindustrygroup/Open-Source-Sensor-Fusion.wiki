@@ -307,7 +307,7 @@ Euler angles are sometimes sub-divided into &#8220;Tait-Bryan&#8221; angles (in 
 **Angles**
 
    </td>
-   <tdcolspan="2" valign="top"> 
+   <td colspan="2" valign="top"> 
 
 **Comments**
 
