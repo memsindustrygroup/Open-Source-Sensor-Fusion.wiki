@@ -30,6 +30,15 @@ Figure 1 shows the Canvas view, which is very simple.  A cursor is drawn as a wh
 
 Figure 2 shows the board axis that should be used as a virtual pointer.  Once you have selected your Board/Algorithm option via the **Source/Algorithm** spinner, you should point your board towards the center of a "screen of interest" and simultaneously tap the display on the Canvas.  This will "align" the pointer to the center of your "screen".  The **pointer.center()** routine to baseline the pointer works as follows:
 
+
+1. compute a 3D vector px = [1,0,0] rotated by the current quaternion returned from the board
+1. compute a 3D vector pz = [0,0,1] rotated by the same quaternion returned from the board
+1. baseline heading = ATAN2(px.y, px.x)
+1. save the sin and cosine of "-heading" = hSin and hCos. These will be used during pointer operations
+1. baselineInclination = ASIN(pz.z)
+1. X=Y=0
+1. A separate drawCursor() function is responsible for translating the X,Y coordinates to Android Canvas coordinates. 
+
 <p>The same sequence works for both absolute and relative modes of the pointer.  The difference is that absolute mode performs this function only once when you instruct the application to align the cursor with the center of the screen.  In relative mode, it is performed at every sample interval.  So in the first case, you always get an absolute difference from a known baseline, in the second, you get the change since the previous interval.
 <p>![](images/pointer_xy.png)
 <p class="center">Figure 3: Pointer "X" is determined via rotations in the XY plane
@@ -40,6 +49,37 @@ Figure 3 shows that to change the "X" coordinate of your pointer, you should rot
 
 <P>Figure 4 shows that to change the "Y" coordinate of your pointer, you should rotate the board about its X-axis. 
 <P>The **pointer.update()** routine to compute X,Y relative to the baseline defined above is as follows:
+
+    compute a 3D vector px = [1,0,0] rotated by the current quaternion returned from the board
+    compute a 3D vector pz = [0,0,1] rotated by the same quaternion returned from the board
+
+    de-rotate px by an amount equal to the baseline heading. This is done using a simple 2D rotation matrix
+        xeff = hCos x px.x - hSin x px.y
+        yeff = hSin x px.x + hCos x px.y 
+
+    headingDelta = ATAN2(yeff, xeff)
+
+    currentInclination = ASIN(pz.y)
+
+    yEst = sensitivity x TAN(currentInclination - baselineInclination)
+
+    IF (mouseMode) {
+        rebaseline using new quaternion 
+    } else {
+        Limit headingDelta to a predefined "window". We use +/-30 degrees 
+    }
+
+    xEst = sensitivity x TAN(headingDelta)
+
+    IF (mouseMode) {
+        x = xEst
+        y = yEst 
+    } else {
+        x = round((xEst + x)/2) // simple filter plus rounding operation
+        y = round((yEst + y)/2) // simple filter plus rounding operation
+        limit x to +/- maxX
+        limit y to +/- maxY 
+    } 
 
 <P>You may be asking "why do I need TWO different reference vectors ([1,0,0] and [0,0,1])?  You need two in order to ensure your pointer does not have "blind spots".  This would result if you rotated your board about an axis defined by your one reference vector.  That is, [1,0,0] rotated about the X-axis is still [1,0,0].  By adding a second reference vector to the mix, you ensure that you always have the data you need to determine a valid direction.
 <P>The following is a listing of the actual code called each time the canvas gets updated:<PRE>
@@ -68,11 +108,9 @@ Figure 3 shows that to change the "X" coordinate of your pointer, you should rot
 
 ## Limitations
 
-	<LI>The screen that you are pointing to is assumed to be "wall-mounted".  That is, oriented vertically; not on the floor, not on the ceiling.
-	<LI>The current implementation assumes a +/-30 degree pointer variation for the largest dimension of the canvas
-	<LI>Inverting the board will give incorrect results
-	<LI>Selecting accelerometer only or magnetometer only options will result in a pointer with dead zones.  This is a fundamental limitation of the physics, and not a flaw in the algorithm.
-	</OL>
+* The screen that you are pointing to is assumed to be "wall-mounted".  That is, oriented vertically; not on the floor, not on the ceiling.
+* The current implementation assumes a +/-30 degree pointer variation for the largest dimension of the canvas
+* Inverting the board will give incorrect results
+* Selecting accelerometer only or magnetometer only options will result in a pointer with dead zones.  This is a fundamental limitation of the physics, and not a flaw in the algorithm.
 </BODY>
 </HTML>
-
