@@ -9,6 +9,8 @@
 
 <P>Freescale's sensor fusion kit (upon which the initial MIG offering is based), utilizes 2-way communications over UART between sensor board and Windows PC or Android devicerunning the Freescale Sensor Fusion Toolkit (this combination is referred to as "controller" below).  Sensor and fusion samples are sent from sensor board to controller for visualization, and commands are sent back to effect fusion operation.  This page illustrates the packet structures used.  These are included in C files Events.c and drivers.c.
 
+This document was extracted from the in-app documentation of the Freescale Sensor Fusion Toolbox for Android.
+
 ## Development board to Controller
 
 ### Packet Type 1
@@ -109,7 +111,7 @@ The controller does the inverse mapping as the data stream is received.  Partial
 	<TR><TD>2n+5</TD><TD>Packet END = 0x7E</TD><TD>None</TD></TR>
 </TABLE>
 
-If the "Enable debug packet display" checkbox in the preferences screen is checked, then the Device view will display the following whenever a debug packet is received:
+The Device view of the Freescale Sensor Fusion Toolbox will display the following whenever a debug packet is received:
 will display the following whenever a debug packet is received:
 
 * Embedded Software Version (corresponds to the THISBUILD macro value defined in proj_config.h of the Xtrinsic Sensor Fusion Library for Kinetis MCUs)
@@ -166,8 +168,21 @@ This packet type is used to send angular rate values to the controller.  This vi
 
 ## Controller to Development Board
 
-The command protocol below is preliminary, and is subject to change.<P>
+The command protocol below is preliminary, and is subject to change.
+
 Possible 4 byte commands are shown below. Substitute a space for each "_" to enforce the 4-byte width..
+
+* "DB+_" = debug packet on (default) (transmitted via "Options Menu->Enable debug")
+* "DB-_" = debug packet off (transmitted via "Options Menu->Disable debug")
+* "Q3__" = transmit 3-axis quaternion in standard packet (transmitted when "Remote accel" is selected on the Source/Algorithms spinner)
+* "Q6MA" = transmit 6-axis mag/accel quaternion in standard packet (transmitted when "Remote mag/accel" is selected on the Source/Algorithms spinner)
+* "Q6AG" = transmit 6-axis accel/gyro quaternion in standard packet (transmitted when "Remote accel/gyro" is selected on the Source/Algorithms spinner)
+* "Q9__" = transmit 9-axis quaternion in standard packet (default) (transmitted when "Remote 9-axis" is selected on the Source/Algorithms spinner)
+* "RPC+" = Roll/Pitch/Compass on
+* "RPC-" = Roll/Pitch/Compass off (default)
+* "RST_" = Soft reset (not implemented at this time)
+* "VG+ " = Enable virtual gyro
+* "VG- " = Disable virtual gyro (default) 
 
 Note that the commands above can request that the embedded board perform computations in a specific way.  Where applicable, the "Flags" field of Packet type 1 should be checked to confirm that the proper operation has taken place.
 
