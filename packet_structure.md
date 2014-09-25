@@ -85,7 +85,7 @@ Bits 7:6 = RESERVED
 	</TD></TR>
 	<TR><TD>35</TD><TD>Packet END = 0x7E</TD><TD>None</TD></TR>
 </TABLE>
--> Packet type 1 - Fusion Data <-
+<div style="text-align:center">Packet type 1 - Fusion Data </div>
 
 <P>The development board to controller protocol is a streaming data protocol (using RFCOMM).  Packets are delimited by inserting a special byte (0x7E) between packets.  This means that we must provide a means for transmitting 0x7E within the packet payload.  This is done on the transmission side by making the following substitutions:
 
@@ -172,4 +172,3 @@ Note that the commands above can request that the embedded board perform computa
 
 </BODY>
 </HTML>
-
