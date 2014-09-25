@@ -90,7 +90,6 @@ The controller does the inverse mapping as the data stream is received.  Partial
 </TABLE>
 
 The Device view of the Freescale Sensor Fusion Toolbox will display the following whenever a debug packet is received:
-will display the following whenever a debug packet is received:
 
 * Embedded Software Version (corresponds to the THISBUILD macro value defined in proj_config.h of the Xtrinsic Sensor Fusion Library for Kinetis MCUs)
 * The number of system tick timer (SysTick) cycles which elapsed during the last sensor fusion calculation. Google "ARM SysTick" for details.
