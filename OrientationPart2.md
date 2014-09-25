@@ -378,7 +378,7 @@ If both **u** and **v** are unit vectors, then:
 **u** . **v** = cos &alpha; (Eqn. 20)
 
    </td>
-   <td>[![](images/dot_product.png)(click to expand)](images/dot_product.png)
+   <td>![](images/dot_product.png)
    </td>
   </tr>
   <tr>
@@ -395,7 +395,7 @@ If both **u** and **v** are unit vectors, then:
 **n** = **u** x **v** / (sin &alpha;) (Eqn. 22)
 
    </td>
-   <td>[![](images/cross_product.png)(click to expand)](images/cross_product.png)
+   <td>![](images/cross_product.png)
    </td>
   </tr>
  </table> 
