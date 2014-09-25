@@ -52,9 +52,9 @@ Bits 5:4 = 11 = RESERVED
 Bits 7:6 = RESERVED
 	</TD></TR>
 	<TR><TD>34</TD><TD>Board ID</TD><TD>
-			Numeric field with the following possible values:
-			* 0 = Xtrinsic Windows 8 Sensor Platform Rev 0.5
-			* 1 = FRDM-KL25Z with Freescale Sensor Shield
+			Numeric field with the following possible values:<BR>
+			* 0 = Xtrinsic Windows 8 Sensor Platform Rev 0.5<BR>
+			* 1 = FRDM-KL25Z with Freescale Sensor Shield<BR>
 			* 2 = FRDM-K20D50M with Freescale Sensor Shield
 			* 4 = FRDM-KL26Z with Freescale Sensor Shield
 			* 5 = FRDM-K64F with Freescale Sensor Shield
