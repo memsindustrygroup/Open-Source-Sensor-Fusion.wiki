@@ -14,9 +14,11 @@
 ## <a id="local3">Simple 3-Axis (accelerometer or magnetometer)</a>
 
 <P>The dot product and cross product operators discussed at the end of [Rotations and Orientation: Part 2](OrientationPart2.html) hold the secret to computing axis and angle based upon measurements from a single accelerometer or magnetometer.  When no linear acceleration is present, an accelerometer measures the gravity vector, which is know.  When there is no magnetic interference, a magnetometer measures the earth's magnetic field, which is also known (assuming you know where you are on the earth).  The 3-axis computation here can be used with either sensor type so long as you know the reference sensor value at zero rotation and have the measured value at some arbitrary rotation.	
-	<P>Assuming you have normalized your sensor readings, the following two equations hold:
 
-	<P>Re-arranging these and reducing the result to Java code, you get the function:
+Assuming you have normalized your sensor readings, the following two equations hold:
+
+Re-arranging these and reducing the result to Java code, you get the function:
+
     static public float axisAngle(float[] axis, float[] v1, float[] v2) {
 	assert(v1.length==3);
 	assert(v2.length==3);
