@@ -77,7 +77,10 @@ Equating equations 10 and 13:
  
 where:
 
-![Omega Cross](images/virtual_gyro_eqn16.png)
+| Expresson   | Equation Number |
+|--------|:----------:|
+|![Omega Cross](images/virtual_gyro_eqn16.png)| Eqn 16 |
+
  ![Omega Cross](images/virtual_gyro_eqn16.png)  Eqn 16
  
 Going back to the fundamentals in our first calculus course and using a one-sided approximation to the derivative:
