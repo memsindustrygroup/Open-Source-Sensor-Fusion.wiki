@@ -495,4 +495,5 @@ Rotation matrices don&#8217;t require a master&#8217;s degree to be able to use 
 3.  Diversified Redundancy in the Measurement of Euler Angles Using Accelerometers and Magnetometers, Chirag Jagadish and Bor-Chin Chang, Proceedings of the 46<sup>th</sup> IEEE Conference on Decision and Control, Dec. 2007
 4.  [Euler Angles at Wikipedia](http://en.wikipedia.org/wiki/Euler_angles)
 
+<a rel="license" href="http://creativecommons.org/licenses/by/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/88x31.png" /></a><br /><span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">Rotations and Orientation: Part 1</span> by <a xmlns:cc="http://creativecommons.org/ns#" href="https://community.freescale.com/community/the-embedded-beat/blog/2012/10/29/orientation-representations-part-1" property="cc:attributionName" rel="cc:attributionURL">Freescale Semiconductor</a> is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.
 </body></html>
