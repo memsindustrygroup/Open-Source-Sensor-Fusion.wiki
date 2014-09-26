@@ -4,7 +4,7 @@
 * Tutorials
   * [Basics of Orientation: Part 1](OrientationPart1)
   * [Basics of Orientation: Part 2](OrientationPart2)
-  * [Virtual Gyro](virtual_gyro)
+  * [Virtual Gyro](Virtual Gyro)
   * [How to do an air mouse](air_mouse)
   * [Simple 3 and 6 Axis Algorithms](simple_algorithms)
 * [Frequently Asked Questions](faqs)
