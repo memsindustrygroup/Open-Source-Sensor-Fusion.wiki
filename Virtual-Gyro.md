@@ -113,7 +113,7 @@ For the sake of being explicit, let’s expand the terms.  A rotation matrix has
  
 | Expresson   | Equation Number |
 |--------|:----------:|
-|(1/Δt)(RM<sub>t+1</sub> RM<sub>t</sub><sup>T</sup> – I<sub>3x3</sub>)  = (1/Δt) W | Eqn 23 |
+|(1/Δt)(RM<sub>t+1</sub> RM<sub>t</sub><sup>T</sup> – I<sub>3x3</sub>)  = (1/Δt) &Omega; | Eqn 23 |
 |![Omega](images/virtual_gyro_eqn24.png) | Eqn 24 |
  
 The zero value diagonal elements in W result from small angle approximations since the diagonal terms on RMt+1 RMtT will be close to one, which will be canceled by the subtraction of the identity matrix.  Then:
