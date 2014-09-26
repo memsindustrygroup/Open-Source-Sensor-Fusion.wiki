@@ -3,57 +3,76 @@ In Rotations and Orientations [Part 1](OrientationPart1) and [Part 2](Orientatio
 So how do we go from orientation to angular rates? It’s conceptually easy if you step back and consider the problem from a high level. Angular rate can be defined as change in orientation per unit time. We already know lots of ways to model orientation. Figure out how to take the derivative of the orientation and we’re there!
  
 In the prior postings, we’ve discussed a number of ways to represent orientation. For this discussion, we will use the basic rotation matrix. Jack B. Kuipers has a nice derivation of the derivative of direction cosine matrices in his “Quaternions and Rotation Sequences” text - one of my most used textbooks.  It makes a good starting point.  Paraphrasing his math:
- 
+
 Let:
 
-  1. vf = some vector v measured in a fixed reference frame
-
-  2. vb = same vector measured in a moving body frame
-
-  3. RMt = rotation matrix which takes vf into vb
-
-  4. ω = angular rate through the rotation
+| Expresson   | Equation Number |
+|--------|:----------:|
+|vf = some vector v measured in a fixed reference frame   | Eqn 1  |
+|vb = same vector measured in a moving body frame         | Eqn 2  |
+|RMt = rotation matrix which takes vf into vb             | Eqn 3  |
+|ω = angular rate through the rotation                    | Eqn 4  |
  
 Then at any time t:
 
-  5. v<sub>b</sub>= RM<sub>t</sub> v<sub>f</sub>
+| Expresson   | Equation Number |
+|--------|:----------:|
+|v<sub>b</sub>= RM<sub>t</sub> v<sub>f</sub> | Eqn 5 |
  
 Differentiate both sides (use the chain rule on the RHS):
 
-dv<sub>b</sub>/dt  = (dRM<sub>t</sub>/dt) v<sub>f</sub> + RM<sub>t</sub>(dv<sub>f<sub>/dt)
+| Expresson   | Equation Number |
+|--------|:----------:|
+|dv<sub>b</sub>/dt  = (dRM<sub>t</sub>/dt) v<sub>f</sub> + RM<sub>t</sub>(dv<sub>f<sub>/dt) | Eqn 6 |
  
 Our restrictions on no linear acceleration or magnetic interference imply that:
 
-dv<sub>f</sub>/dt = 0
+| Expresson   | Equation Number |
+|--------|:----------:|
+|dv<sub>f</sub>/dt = 0 | Eqn 7 |
 
 Then:
 
-dv<sub>b</sub>/dt  = (dRM<sub>t</sub>/dt) v<sub>f</sub>
+| Expresson   | Equation Number |
+|--------|:----------:|
+|dv<sub>b</sub>/dt  = (dRM<sub>t</sub>/dt) v<sub>f</sub> | Eqn 8|
  
 We know that:
 
-v<sub>f</sub> = RM<sub>t</sub><sup>-1</sup> vb
+| Expresson   | Equation Number |
+|--------|:----------:|
+|v<sub>f</sub> = RM<sub>t</sub><sup>-1</sup> vb | Eqn 9|
  
 Plugging this into (8) yields
 
-dv<sub>b/dt  = (dRM<sub>t/dt) RM<sub>t</sub><sup>-1</sup> v<sub>b</sub>
+| Expresson   | Equation Number |
+|--------|:----------:|
+|dv<sub>b/dt  = (dRM<sub>t/dt) RM<sub>t</sub><sup>-1</sup> v<sub>b</sub> | Eqn 10 |
  
 In a previous posting (Accelerometer placement – where and why) , we learned about the transport theorem, which describes the rate of change of a vector in a moving frame:
  
-dv<sub>f</sub>/dt = dv<sub>b</sub>/dt - ω X v<sub>b</sub>
+| Expresson   | Equation Number |
+|--------|:----------:|
+|dv<sub>f</sub>/dt = dv<sub>b</sub>/dt - ω X v<sub>b</sub> | Eqn 11 |
  
 Those who take the time to check will note that we have inverted the polarity of the ω in Equation 11 from that shown in the prior posting.  In that case ω was the angular velocity of the body frame in the fixed reference frame.  Here we want it from the opposite perspective (which would match gyro outputs).
  
 And again,
  
-dv<sub>f</sub>/dt = 0 
+| Expresson   | Equation Number |
+|--------|:----------:|
+|dv<sub>f</sub>/dt = 0 | Eqn 12 |
 so
-dv<sub>b</sub>/dt = ω X v<sub>b</sub>
+| Expresson   | Equation Number |
+|--------|:----------:|
+|dv<sub>b</sub>/dt = ω X v<sub>b</sub> | Eqn 13 |
  
 Equating equations 10 and 13:
  
-ω X v<sub>b</sub> = (dRM<sub>t</sub>/dt) RM<sub>t</sub><sup>-1</sup> v<sub>b</sub>
-ω X = (dRM<sub>t</sub>/dt) RM<sub>t</sub><sup>-1
+| Expresson   | Equation Number |
+|--------|:----------:|
+|ω X v<sub>b</sub> = (dRM<sub>t</sub>/dt) RM<sub>t</sub><sup>-1</sup> v<sub>b</sub>| Eqn 14 |
+|ω X = (dRM<sub>t</sub>/dt) RM<sub>t-1</sub><sup> | Eqn 15|
  
 where:
 0	-ωz	ωy
