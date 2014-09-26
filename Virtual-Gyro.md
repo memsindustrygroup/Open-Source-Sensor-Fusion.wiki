@@ -63,6 +63,7 @@ And again,
 |--------|:----------:|
 |dv<sub>f</sub>/dt = 0 | Eqn 12 |
 so
+
 | Expresson   | Equation Number |
 |--------|:----------:|
 |dv<sub>b</sub>/dt = ω X v<sub>b</sub> | Eqn 13 |
@@ -74,6 +75,7 @@ Equating equations 10 and 13:
 |ω X v<sub>b</sub> = (dRM<sub>t</sub>/dt) RM<sub>t</sub><sup>-1</sup> v<sub>b</sub>| Eqn 14 |
 |ω X = (dRM<sub>t</sub>/dt) RM<sub>t-1</sub><sup> | Eqn 15|
  
+![Omega Cross](images/virtual_gyro_eqn16.png)
 where:
 0	-ωz	ωy
 ω X =	ωz	0	-ωx
