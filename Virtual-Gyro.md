@@ -6,47 +6,54 @@ In the prior postings, we’ve discussed a number of ways to represent orientati
  
 Let:
 
-1. vf = some vector v measured in a fixed reference frame
+  1. vf = some vector v measured in a fixed reference frame
 
-1. vb = same vector measured in a moving body frame
+  2. vb = same vector measured in a moving body frame
 
-1. RMt = rotation matrix which takes vf into vb
+  3. RMt = rotation matrix which takes vf into vb
 
-1. ω = angular rate through the rotation
+  4. ω = angular rate through the rotation
  
 Then at any time t:
-v<sub>b</sub>= RM<sub>t</sub> v<sub>f</sub>
+
+  5. v<sub>b</sub>= RM<sub>t</sub> v<sub>f</sub>
  
 Differentiate both sides (use the chain rule on the RHS):
+
 dv<sub>b</sub>/dt  = (dRM<sub>t</sub>/dt) v<sub>f</sub> + RM<sub>t</sub>(dv<sub>f<sub>/dt)
  
 Our restrictions on no linear acceleration or magnetic interference imply that:
-dvf/dt = 0
+
+dv<sub>f</sub>/dt = 0
+
 Then:
-dvb/dt  = (dRMt/dt) vf
+
+dv<sub>b</sub>/dt  = (dRM<sub>t</sub>/dt) v<sub>f</sub>
  
 We know that:
-vf = RMt-1 vb
+
+v<sub>f</sub> = RM<sub>t</sub><sup>-1</sup> vb
  
 Plugging this into (8) yields
-dvb/dt  = (dRMt/dt) RMt-1 vb
+
+dv<sub>b/dt  = (dRM<sub>t/dt) RM<sub>t</sub><sup>-1</sup> v<sub>b</sub>
  
 In a previous posting (Accelerometer placement – where and why) , we learned about the transport theorem, which describes the rate of change of a vector in a moving frame:
  
-dvf/dt = dvb/dt - ω X vb
+dv<sub>f</sub>/dt = dv<sub>b</sub>/dt - ω X v<sub>b</sub>
  
 Those who take the time to check will note that we have inverted the polarity of the ω in Equation 11 from that shown in the prior posting.  In that case ω was the angular velocity of the body frame in the fixed reference frame.  Here we want it from the opposite perspective (which would match gyro outputs).
  
 And again,
  
-dvf/dt = 0 
+dv<sub>f</sub>/dt = 0 
 so
-dvb/dt = ω X vb
+dv<sub>b</sub>/dt = ω X v<sub>b</sub>
  
 Equating equations 10 and 13:
  
-ω X vb = (dRMt/dt) RMt-1vb
-ω X = (dRMt/dt) RMt-1
+ω X v<sub>b</sub> = (dRM<sub>t</sub>/dt) RM<sub>t</sub><sup>-1</sup> v<sub>b</sub>
+ω X = (dRM<sub>t</sub>/dt) RM<sub>t</sub><sup>-1
  
 where:
 0	-ωz	ωy
@@ -55,29 +62,29 @@ where:
  
 Going back to the fundamentals in our first calculus course and using a one-sided approximation to the derivative:
  
-dRMt/dt = (1/Δt)(RMt+1 – RMt)
+dRM<sub>t</sub>/dt = (1/Δt)(RM<sub>t</sub>+1 – RM<sub>t</sub>)
  
 where Δt = the time between orientation samples
  
-ωb X = (1/Δt)(RMt+1 – RMt) RMt-1
+ωb X = (1/Δt)(RM<sub>t</sub>+1 – RM<sub>t</sub>) RM<sub>t</sub>-1
  
 Recall that for rotation matrices, the transpose is the same as the inverse:
  
-RMtT = RMt-1
-ωb X = (1/Δt)(RMt+1 - RMt) RMtT
+RM<sub>t</sub>T = RM<sub>t</sub>-1
+ωb X = (1/Δt)(RM<sub>t+1</sub> - RM<sub>t</sub>) RM<sub>t</sub>T
  
 Equation 15 is a truly elegant equation.  It shows that you can calculate angular rates based upon knowledge of only the last two orientations.  That makes perfect intuitive sense, and I’m ashamed when I think how long it took me to arrive at it the first time.
 An alternate form that is even more attractive can be had by carrying out the multiplications on the RHS:
  
-ωb X = (1/Δt)(RMt+1 RMtT - RMt RMtT)
-ωb X = (1/Δt)(RMt+1 RMtT - I3x3)
+ωb X = (1/Δt)(RM<sub>t+1</sub> RMtT - RMt RMtT)
+ωb X = (1/Δt)(RM<sub>t+1</sub> RMtT - I3x3)
  
 For the sake of being explicit, let’s expand the terms.  A rotation matrix has dimensions 3x3.  So both left and right hand sides of Eqn. 22 have dimensions 3x3.
  
-(1/Δt)(RMt+1 RMtT – I3x3)  = (1/Δt) W
+(1/Δt)(RM<sub>t+1</sub> RMtT – I3x3)  = (1/Δt) W
  
 0	W1,2	W1,3
-W = RMt+1 RMtT - I3X3 =	W2,1	0	W2,3
+W = RM<sub>t+1</sub> RMtT - I3X3 =	W2,1	0	W2,3
 W3,1	W3,2	0
  
 The zero value diagonal elements in W result from small angle approximations since the diagonal terms on RMt+1 RMtT will be close to one, which will be canceled by the subtraction of the identity matrix.  Then:
