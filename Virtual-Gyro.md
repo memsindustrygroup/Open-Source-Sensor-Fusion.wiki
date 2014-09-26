@@ -154,6 +154,7 @@ The expressions shown generally rely on a small angle assumption.  That is, the 
 Noise in the accelerometer and magnetometer outputs will result in very visible noise in the virtual gyro output.  You will want to low pass filter your outputs prior to using them.  
 
 Respectfully submitted for your enjoyment,
+
 Michael Stanley 
 
 **References**
@@ -162,3 +163,5 @@ Michael Stanley
 * Orientation Representations: Part 2 blog posting on the Embedded Beat
 * getRotationMatrix() function defined at http://developer.android.com/reference/android/hardware/SensorManager.htmlWikipedia entry for "Wahba’s problem"
 * U.S. Patent Application 13/748381, SYSTEMS AND METHOD FOR GYROSCOPE CALIBRATION, Michael Stanley, Freescale Semiconductor
+
+<a rel="license" href="http://creativecommons.org/licenses/by/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/88x31.png" /></a><br /><span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">Virtual Gyro</span> by <a xmlns:cc="http://creativecommons.org/ns#" href="https://community.freescale.com/community/the-embedded-beat/blog/2013/03/12/building-a-virtual-gyro" property="cc:attributionName" rel="cc:attributionURL">Freescale Semiconductor</a> is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.
