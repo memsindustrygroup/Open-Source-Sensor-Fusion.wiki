@@ -1,8 +1,8 @@
-In Orientation Representations Part 1 and Part 2, we explore some of the mathematical ways to represent the orientation of an object. Now we’re going to apply that knowledge to build a virtual gyroscope using data from a 3-axis accelerometer and 3-axis magnetometer. Reasons you might want to do this include “cost” and “cost”. Cost #1 is financial. Gyros tend to be more expensive than the other two sensors. Eliminating them from the BOM is attractive for that reason.  Cost #2 is power. The power consumed by a typical accel/mag pair is significantly less than that consumed by a MEMS gyro. The downside of a virtual gyro is that it is sensitive to linear acceleration and uncorrected magnetic interference. If either of those is present, you probably still want a physical gyro.
+In Rotations and Orientations [Part 1](OrientationPart1) and [Part 2](OrientationPart2), we explored some of the mathematical ways to represent the orientation of an object. Now we’re going to apply that knowledge to build a virtual gyroscope using data from a 3-axis accelerometer and 3-axis magnetometer. Reasons you might want to do this include “cost” and “cost”. Cost #1 is financial. Gyros tend to be more expensive than the other two sensors. Eliminating them from the BOM is attractive for that reason.  Cost #2 is power. The power consumed by a typical accel/mag pair is significantly less than that consumed by a MEMS gyro. The downside of a virtual gyro is that it is sensitive to linear acceleration and uncorrected magnetic interference. If either of those is present, you probably still want a physical gyro.
  
 So how do we go from orientation to angular rates? It’s conceptually easy if you step back and consider the problem from a high level. Angular rate can be defined as change in orientation per unit time. We already know lots of ways to model orientation. Figure out how to take the derivative of the orientation and we’re there!
  
-In our prior postings, we’ve discussed a number of ways to represent orientation. For this discussion, we will use the basic rotation matrix. Jack B. Kuipers has a nice derivation of the derivative of direction cosine matrices in his “Quaternions and Rotation Sequences” text - one of my most used textbooks.  It makes a good starting point.  Paraphrasing his math:
+In the prior postings, we’ve discussed a number of ways to represent orientation. For this discussion, we will use the basic rotation matrix. Jack B. Kuipers has a nice derivation of the derivative of direction cosine matrices in his “Quaternions and Rotation Sequences” text - one of my most used textbooks.  It makes a good starting point.  Paraphrasing his math:
  
 Let:
 
@@ -15,10 +15,10 @@ Let:
 1. ω = angular rate through the rotation
  
 Then at any time t:
-vb= RMt vf
+v<sub>b</sub>= RM<sub>t</sub> v<sub>f</sub>
  
 Differentiate both sides (use the chain rule on the RHS):
-dvb/dt  = (dRMt/dt) vf + RMt(dvf /dt)
+dv<sub>b</sub>/dt  = (dRM<sub>t</sub>/dt) v<sub>f</sub> + RM<sub>t</sub>(dv<sub>f<sub>/dt)
  
 Our restrictions on no linear acceleration or magnetic interference imply that:
 dvf/dt = 0
