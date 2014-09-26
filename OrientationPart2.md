@@ -409,5 +409,7 @@ If you've been paying attention, you will see that &alpha; is the rotation of **
 5.  [Orientation Representations: Part 1](OrientationPart1)
 <p>Continue to [**Simple Algorithms**](simple_algorithms).
 <p>
+
+<a rel="license" href="http://creativecommons.org/licenses/by/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/88x31.png" /></a><br /><span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">Rotations and Orientation: Part 2</span> by <a xmlns:cc="http://creativecommons.org/ns#" href="https://community.freescale.com/community/the-embedded-beat/blog/2013/01/22/orientation-representations-part-2" property="cc:attributionName" rel="cc:attributionURL">Freescale Semiconductor</a> is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.
 </body></html>
 
