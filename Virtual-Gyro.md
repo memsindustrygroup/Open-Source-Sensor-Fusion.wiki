@@ -49,7 +49,7 @@ Plugging this into (8) yields
 |--------|:----------:|
 |dv<sub>b/dt  = (dRM<sub>t/dt) RM<sub>t</sub><sup>-1</sup> v<sub>b</sub> | Eqn 10 |
  
-In a previous posting (Accelerometer placement – where and why) , we learned about the transport theorem, which describes the rate of change of a vector in a moving frame:
+In a previous posting ([Accelerometer placement - where and why](https://community.freescale.com/community/the-embedded-beat/blog/2012/08/01/accelerometer-placement--where-and-why) , we learned about the transport theorem, which describes the rate of change of a vector in a moving frame:
  
 | Expresson   | Equation Number |
 |--------|:----------:|
@@ -152,8 +152,11 @@ Remember that non-zero linear acceleration and/or uncorrected magnetic interfere
 The expressions shown generally rely on a small angle assumption.  That is, the change in orientation from one time step to the next is relatively small.  You can encourage this by using a short sampling interval.  It is possible to discard that assumption and deal with large angles directly, but the math isn't as intuitive.
 
 Noise in the accelerometer and magnetometer outputs will result in very visible noise in the virtual gyro output.  You will want to low pass filter your outputs prior to using them.  
- 
-References
+
+Respectfully submitted for your enjoyment,
+Michael Stanley 
+
+**References**
 * Freescale Application Note Number AN4248: Implementing a Tilt-Compensated eCompass using Accelerometer and Magnetometer Sensors
 * Orientation Representations: Part 1 blog posting on the Embedded Beat
 * Orientation Representations: Part 2 blog posting on the Embedded Beat
