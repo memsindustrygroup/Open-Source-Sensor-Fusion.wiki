@@ -8,9 +8,9 @@ Let:
 
 | Expresson   | Equation Number |
 |--------|:----------:|
-|vf = some vector v measured in a fixed reference frame   | Eqn 1  |
-|vb = same vector measured in a moving body frame         | Eqn 2  |
-|RMt = rotation matrix which takes vf into vb             | Eqn 3  |
+|v<sub>f</sub> = some vector v measured in a fixed reference frame   | Eqn 1  |
+|v<sub>b</sub> = same vector measured in a moving body frame         | Eqn 2  |
+|RM<sub>t</sub> = rotation matrix which takes v<sub>f</sub> into v<sub>b</sub>             | Eqn 3  |
 |ω = angular rate through the rotation                    | Eqn 4  |
  
 Then at any time t:
