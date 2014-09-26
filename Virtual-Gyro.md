@@ -75,11 +75,10 @@ Equating equations 10 and 13:
 |ω X v<sub>b</sub> = (dRM<sub>t</sub>/dt) RM<sub>t</sub><sup>-1</sup> v<sub>b</sub>| Eqn 14 |
 |ω X = (dRM<sub>t</sub>/dt) RM<sub>t-1</sub><sup> | Eqn 15|
  
-![Omega Cross](images/virtual_gyro_eqn16.png)
 where:
-0	-ωz	ωy
-ω X =	ωz	0	-ωx
--ωy	ωx	0
+
+![Omega Cross](images/virtual_gyro_eqn16.png)
+ ![Omega Cross](images/virtual_gyro_eqn16.png)  Eqn 16
  
 Going back to the fundamentals in our first calculus course and using a one-sided approximation to the derivative:
  
