@@ -140,5 +140,7 @@ The basic approach is to take advantage of the fact that the cross product of tw
 **getRotationMatrix()** will produce inaccurate results if linear acceleration is present (because accelerometers measure the sum of acceleration and gravity).  It will also produce inacurrate results if uncompensated magnetic interference is present in the magnetometer vector used as input.
 	 <p>And finally, remember that this algorithm references **magnetic** north.  Not the geographic north pole.
 
+<a rel="license" href="http://creativecommons.org/licenses/by/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/88x31.png" /></a><br /><span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">Simple 3-axis and 6-axis Algorithms</span> by <a xmlns:cc="http://creativecommons.org/ns#" href="http://www.freescale.com" property="cc:attributionName" rel="cc:attributionURL">Freescale Semiconductor</a> is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.
+
 </BODY>
 </HTML>
