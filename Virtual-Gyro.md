@@ -80,52 +80,60 @@ where:
 | Expresson   | Equation Number |
 |--------|:----------:|
 |![Omega Cross](images/virtual_gyro_eqn16.png)| Eqn 16 |
-
- ![Omega Cross](images/virtual_gyro_eqn16.png)  Eqn 16
  
 Going back to the fundamentals in our first calculus course and using a one-sided approximation to the derivative:
  
-dRM<sub>t</sub>/dt = (1/Δt)(RM<sub>t</sub>+1 – RM<sub>t</sub>)
+| Expresson   | Equation Number |
+|--------|:----------:|
+|dRM<sub>t</sub>/dt = (1/Δt)(RM<sub>t+1</sub> – RM<sub>t</sub>)| Eqn 17 |
  
 where Δt = the time between orientation samples
  
-ωb X = (1/Δt)(RM<sub>t</sub>+1 – RM<sub>t</sub>) RM<sub>t</sub>-1
+| Expresson   | Equation Number |
+|--------|:----------:|
+| ωb X = (1/Δt)(RM<sub>t+1</sub> – RM<sub>t</sub>) RM<sub>t</sub><sup>-1</sup>| Eqn 18 |
  
 Recall that for rotation matrices, the transpose is the same as the inverse:
  
-RM<sub>t</sub>T = RM<sub>t</sub>-1
-ωb X = (1/Δt)(RM<sub>t+1</sub> - RM<sub>t</sub>) RM<sub>t</sub>T
+| Expresson   | Equation Number |
+|--------|:----------:|
+| RM<sub>t</sub>T = RM<sub>t</sub><sup>-1</sup> | Eqn 19
+| ωb X = (1/Δt)(RM<sub>t+1</sub> - RM<sub>t</sub>) RM<sub>t</sub><sup>T</sup> | Eqn 20 |
  
-Equation 15 is a truly elegant equation.  It shows that you can calculate angular rates based upon knowledge of only the last two orientations.  That makes perfect intuitive sense, and I’m ashamed when I think how long it took me to arrive at it the first time.
+Equation 20 is a truly elegant equation.  It shows that you can calculate angular rates based upon knowledge of only the last two orientations.  That makes perfect intuitive sense, and I’m ashamed when I think how long it took me to arrive at it the first time.
+
 An alternate form that is even more attractive can be had by carrying out the multiplications on the RHS:
  
-ωb X = (1/Δt)(RM<sub>t+1</sub> RMtT - RMt RMtT)
-ωb X = (1/Δt)(RM<sub>t+1</sub> RMtT - I3x3)
+| Expresson   | Equation Number |
+|--------|:----------:|
+| ωb X = (1/Δt)(RM<sub>t+1</sub> RM<sub>t</sub><sup>T</sup> - RM<sub>t</sub> RM<sub>t</sub><sup>T</sup>) | Eqn 21|
+| ωb X = (1/Δt)(RM<sub>t+1</sub> RM<sub>t</sub><sup>T</sup> - I<sub>3x3</sub>) | Eqn 22 |
  
 For the sake of being explicit, let’s expand the terms.  A rotation matrix has dimensions 3x3.  So both left and right hand sides of Eqn. 22 have dimensions 3x3.
  
-(1/Δt)(RM<sub>t+1</sub> RMtT – I3x3)  = (1/Δt) W
- 
-0	W1,2	W1,3
-W = RM<sub>t+1</sub> RMtT - I3X3 =	W2,1	0	W2,3
-W3,1	W3,2	0
+| Expresson   | Equation Number |
+|--------|:----------:|
+|(1/Δt)(RM<sub>t+1</sub> RM<sub>t</sub><sup>T</sup> – I<sub>3x3</sub>)  = (1/Δt) W | Eqn 23 |
+|![Omega](images/virtual_gyro_eqn24.png) | Eqn 24 |
  
 The zero value diagonal elements in W result from small angle approximations since the diagonal terms on RMt+1 RMtT will be close to one, which will be canceled by the subtraction of the identity matrix.  Then:
  
-0	-ωz	+ωy		0	W1,2	W1,3
-ω X =	+ωz	0	-ωx	=  (1/Δt)	W2,1	0	W2,3
--ωy	+ωx	0		W3,1	W3,2	0
+| Expresson   | Equation Number |
+|--------|:----------:|
+|![Omega](images/virtual_gyro_eqn25.png) | Eqn 25 |
  
 and we have:
  
-ωx= (1/2Δt) (W3,2 - W2,3)
-ωy= (1/2Δt) (W1,3 - W3,1)
-ωz= (1/2Δt) (W2,1 - W1,2)
+| Expresson   | Equation Number |
+|--------|:----------:|
+| ωx= (1/2Δt) (W3,2 - W2,3) | Eqn 26 |
+| ωy= (1/2Δt) (W1,3 - W3,1) | Eqn 27 |
+| ωz= (1/2Δt) (W2,1 - W1,2) | Eqn 28 |
  
 Once we have orientations, we’re in a position to compute corresponding angular rates with
-One 3x3 matrix multiply operation
-3 scalar subtractions
-3 scalar multiplications
+* One 3x3 matrix multiply operation
+* 3 scalar subtractions
+* 3 scalar multiplications
 at time each point.  Sweet!
  
 Some time ago, I ran a Matlab simulation to look at outputs of a gyro versus outputs from a "virtual gyro" based upon accelerometer/magnetometer readings.  After adjusting for gyro offset and scale factors, I got pretty good correlation, as can be seen in the figure below.
