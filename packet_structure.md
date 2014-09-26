@@ -163,5 +163,7 @@ Possible 4 byte commands are shown below. Substitute a space for each "_" to enf
 
 Note that the commands above can request that the embedded board perform computations in a specific way.  Where applicable, the "Flags" field of Packet type 1 should be checked to confirm that the proper operation has taken place.
 
+
+<a rel="license" href="http://creativecommons.org/licenses/by/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/88x31.png" /></a><br /><span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">Packet Structure</span> by <a xmlns:cc="http://creativecommons.org/ns#" href="http://www.freescale.com" property="cc:attributionName" rel="cc:attributionURL">Freescale Semiconductor</a> is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.
 </BODY>
 </HTML>
