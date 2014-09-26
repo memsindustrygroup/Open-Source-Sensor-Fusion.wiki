@@ -73,7 +73,7 @@ Equating equations 10 and 13:
 | Expresson   | Equation Number |
 |--------|:----------:|
 |ω X v<sub>b</sub> = (dRM<sub>t</sub>/dt) RM<sub>t</sub><sup>-1</sup> v<sub>b</sub>| Eqn 14 |
-|ω X = (dRM<sub>t</sub>/dt) RM<sub>t-1</sub><sup> | Eqn 15|
+|ω X = (dRM<sub>t</sub>/dt) RM<sub>t</sub><sup>-1</sup> | Eqn 15|
  
 where:
 
@@ -91,14 +91,14 @@ where Δt = the time between orientation samples
  
 | Expresson   | Equation Number |
 |--------|:----------:|
-| ωb X = (1/Δt)(RM<sub>t+1</sub> – RM<sub>t</sub>) RM<sub>t</sub><sup>-1</sup>| Eqn 18 |
+| ω<sub>b</sub> X = (1/Δt)(RM<sub>t+1</sub> – RM<sub>t</sub>) RM<sub>t</sub><sup>-1</sup>| Eqn 18 |
  
 Recall that for rotation matrices, the transpose is the same as the inverse:
  
 | Expresson   | Equation Number |
 |--------|:----------:|
-| RM<sub>t</sub>T = RM<sub>t</sub><sup>-1</sup> | Eqn 19
-| ωb X = (1/Δt)(RM<sub>t+1</sub> - RM<sub>t</sub>) RM<sub>t</sub><sup>T</sup> | Eqn 20 |
+| RM<sub>t</sub><sup>T</sup> = RM<sub>t</sub><sup>-1</sup> | Eqn 19
+| ω<sub>b</sub> X = (1/Δt)(RM<sub>t+1</sub> - RM<sub>t</sub>) RM<sub>t</sub><sup>T</sup> | Eqn 20 |
  
 Equation 20 is a truly elegant equation.  It shows that you can calculate angular rates based upon knowledge of only the last two orientations.  That makes perfect intuitive sense, and I’m ashamed when I think how long it took me to arrive at it the first time.
 
@@ -106,8 +106,8 @@ An alternate form that is even more attractive can be had by carrying out the mu
  
 | Expresson   | Equation Number |
 |--------|:----------:|
-| ωb X = (1/Δt)(RM<sub>t+1</sub> RM<sub>t</sub><sup>T</sup> - RM<sub>t</sub> RM<sub>t</sub><sup>T</sup>) | Eqn 21|
-| ωb X = (1/Δt)(RM<sub>t+1</sub> RM<sub>t</sub><sup>T</sup> - I<sub>3x3</sub>) | Eqn 22 |
+| ω<sub>b</sub> X = (1/Δt)(RM<sub>t+1</sub> RM<sub>t</sub><sup>T</sup> - RM<sub>t</sub> RM<sub>t</sub><sup>T</sup>) | Eqn 21|
+| ω<sub>b</sub> X = (1/Δt)(RM<sub>t+1</sub> RM<sub>t</sub><sup>T</sup> - I<sub>3x3</sub>) | Eqn 22 |
  
 For the sake of being explicit, let’s expand the terms.  A rotation matrix has dimensions 3x3.  So both left and right hand sides of Eqn. 22 have dimensions 3x3.
  
@@ -126,9 +126,9 @@ and we have:
  
 | Expresson   | Equation Number |
 |--------|:----------:|
-| ωx= (1/2Δt) (W3,2 - W2,3) | Eqn 26 |
-| ωy= (1/2Δt) (W1,3 - W3,1) | Eqn 27 |
-| ωz= (1/2Δt) (W2,1 - W1,2) | Eqn 28 |
+| ω<sub>x</sub>= (1/2Δt) (&Omega;<sub>3,2</sub> - &Omega;<sub>2,3</sub>) | Eqn 26 |
+| ω<sub>y</sub>= (1/2Δt) (&Omega;<sub>1,3</sub> - &Omega;<sub>3,1</sub>) | Eqn 27 |
+| ω<sub>z</sub>= (1/2Δt) (&Omega;<sub>2,1</sub> - &Omega;<sub>1,2</sub>) | Eqn 28 |
  
 Once we have orientations, we’re in a position to compute corresponding angular rates with
 * One 3x3 matrix multiply operation
