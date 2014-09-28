@@ -1,2 +1,4 @@
-This page will discuss some basic portability topics.
-More TBD
+The [Sensor Fusion User Guide](https://github.com/memsindustrygroup/Open-Source-Sensor-Fusion/tree/master/docs/SensorFusionUserGuide.pdf) provides guidance with regard to the process of porting the library from one board to another while using the Freescale toolset and existing template programs found at the [Freescale sensor fusion page](http://www.freescale.com/sensorfusion). But what if you want to use a different RTOS or Processor Expert is not part of your development tool suite?  That's where this page comes into play.
+
+The basic architecture of the fusion library is shown in the figure below.
+![High Level Architecture](images/high_level_architecture.png)
