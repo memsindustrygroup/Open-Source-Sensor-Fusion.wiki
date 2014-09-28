@@ -2,9 +2,13 @@
 * [Open Source Sensor Fusion Overview](Home)
 * [Portability Topics](Portability Topics)
 * Tutorials
+  * [Accelerometer Placement: Where and Why](https://community.freescale.com/community/the-embedded-beat/blog/2012/08/01/accelerometer-placement--where-and-why)
+  * [Magnetometer Placement: Where and Why](https://community.freescale.com/community/the-embedded-beat/blog/2012/10/03/magnetometer-placement-where-and-why)
   * [Basics of Orientation: Part 1](OrientationPart1)
   * [Basics of Orientation: Part 2](OrientationPart2)
+  * [Virtual Gyro](Virtual Gyro)
   * [How to do an air mouse](air_mouse)
+  * [Hard and soft iron magnetic compensation explained](https://community.freescale.com/community/the-embedded-beat/blog/2011/03/14/hard-and-soft-iron-magnetic-compensation-explained)
   * [Simple 3 and 6 Axis Algorithms](simple_algorithms)
 * [Frequently Asked Questions](faqs)
 * [Packet structure for the template programs](packet_structure)
