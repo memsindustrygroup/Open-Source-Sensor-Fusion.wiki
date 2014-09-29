@@ -10,31 +10,16 @@ Let's start with hardware interfaces.  These were generated using the Freescale 
 2. UART
 3. GPIO
 
-Assuming your sensors are I<sup>2</sup>C-based, you have a couple choices with regard to hardware porting approach.  You can manually replicate the PE-generated functions, taking into account your specific toolchain and hardware.  Alternately, you can update tasks.c and mqx_tasks.c to use your own set of drivers.
+Sensor drivers in **drivers.c** have two C functions per sensor type: one to initialize the sensor and another that reads sensor values and writes those to the global structures corresponding to each sensor type.  These drivers are layered on top of logical device drivers (LDD) for I<sup>2</sup>C.  Wired and wireless communication routines use UART LDDs.  LED on/off are done with GPIO LDDs.  All LDDs were generated using Freescale's Processor Expert tool.
 
-PE-generated I<sup>2</sup>C interface functions are called from drivers.c.  Those functions utilize the following prototypes.
+You could manually replicate the PE-generated functions, taking into account your specific tool chain and hardware.  But it is probably much easier to simply replace the routines in **drivers.c** with our own set of drivers.  The Freescale project templates use polling mode at a common rate for all sensors.  This is the simplest control structure possible, but you could save power by using sensor interrupt features to trigger sampling.  This will come at the cost of some additional complexity.
 
-    typedef uint16_t LDD_TError;           /*!< Error type. */
-    typedef uint16_t LDD_I2C_TSize;        /*!< Type specifying the length of the data or buffer. */
-    typedef uint16_t LDD_I2C_TAddr;        /*!< Type specifying the address variable */
-    typedef void LDD_TDeviceData;          /*!< Pointer to private device structure managed and used by HAL components. */
-    typedef uint16_t LDD_I2C_TErrorMask;   /*!< Type specifying the error mask type. */
-    typedef void LDD_TData;                /*!< General pointer to data. */
+**drivers.c**
+also contains routines for transmitting data packets via UART.  Function 
+**BlueRadios_Init()**
+can obviously be omitted if you are not using a Blue Radios Bluetooth module on your board.  Function **CreateAndSendBluetoothPacketViaUART()** 
+is really just the function which creates output packets based upon current operating setttings and fusion results.  You can consider this application specific, sitting on-top-of the fusion code.  You can replace this with your own packet structure (or none at all), with no effect on the sensor fusion itself.
 
-    /*! Type specifying generate the stop condition  */
-    typedef enum {
-        LDD_I2C_NO_SEND_STOP,                /*!< Do not send stop signal */
-        LDD_I2C_SEND_STOP                    /*!< Send stop signal */
-    } LDD_I2C_TSendStop;
-    /*! Type specifying the I2C state of BUS. */
-    typedef enum {
-        LDD_I2C_BUSY,                        /*!< The bus is busy */
-        LDD_I2C_IDLE                         /*!< The bus is idle */
-    } LDD_I2C_TBusState;
-
-    LDD_TError I2C_SelectSlaveDevice(LDD_TDeviceData *DeviceDataPtr, LDD_I2C_TAddrType AddrType, LDD_I2C_TAddr Addr);
-    LDD_TError I2C_MasterSendBlock(LDD_TDeviceData *DeviceDataPtr, LDD_TData *BufferPtr, LDD_I2C_TSize Size, LDD_I2C_TSendStop SendStop);
-    LDD_TError I2C_GetError(LDD_TDeviceData *DeviceDataPtr, LDD_I2C_TErrorMask *ErrorMaskPtr);
-    LDD_TError I2C_CheckBus(LDD_TDeviceData *DeviceDataPtr, LDD_I2C_TBusState *BusStatePtr);
+**Events.c** contains callbacks for a number of events associated with various hardware blocks.  These are inserted into the project via Processor Expert settings for MQX Lite.  If you change hardware or RTOS, you'll probably want to rework these.  One key function is **UART_OnBlockReceived()**, which implements the command interpreter for the embedded code.  Consider this to be the sister function to **CreateAndSendBluetoothPacketViaUART()**.  Together they implement the bidirectional communications protocol for the application.  The current protocols match those of the Freescale Sensor Fusion Toolboxes for Windows and Android.  If you keep these protocols, you can continue to use those tools for visualization purposes.  
 
 **This page is still under construction**
