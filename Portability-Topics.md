@@ -1,9 +1,11 @@
+# Introduction
 The [Sensor Fusion User Guide](https://github.com/memsindustrygroup/Open-Source-Sensor-Fusion/tree/master/docs/SensorFusionUserGuide.pdf) provides guidance with regard to the process of porting the library from one board to another while using the Freescale toolset and existing template programs found at the [Freescale sensor fusion page](http://www.freescale.com/sensorfusion). But what if you want to use a different RTOS or Processor Expert is not part of your development tool suite?  That's where this page comes into play.
 
 The basic architecture of the fusion library is shown in the figure below.
 
 ![High Level Architecture](images/high_level_architecture.png)
 
+# Hardware Interfaces
 Let's start with hardware interfaces.  These were generated using the Freescale Processor Expert (PE) tool.  Currently there are three:
 
 1. I<sup>2</sup>C
@@ -22,4 +24,23 @@ is really just the function which creates output packets based upon current oper
 
 **Events.c** contains callbacks for a number of events associated with various hardware blocks.  These are very lightweight functions (often only setting a status flag), and are inserted into the project via Processor Expert settings for MQX Lite.  If you change hardware or RTOS, you'll probably want to rework these.  One key function is **UART_OnBlockReceived()**, which implements the command interpreter for the embedded code.  Consider this to be the sister function to **CreateAndSendBluetoothPacketViaUART()**.  Together they implement the bidirectional communications protocol for the application.  The current protocols match those of the Freescale Sensor Fusion Toolboxes for Windows and Android.  If you keep these protocols, you can continue to use those tools for visualization purposes.  
 
-**This page is still under construction**
+**tasks.c** provides a set of high level interfaces that will be used in **mqx_tasks.c** for RTOS integration.  You will need to update **tasks.c** to account for changes in sensor sets (it calls the initialization and read sensor driver functions).  But otherwise, you should be able to leave it pretty much alone so long as you don't want to mess with the magnetic calibration strategy.  We suggest you leave it as is. There are numerous subtleties in the magnetic calibration that will not be immediately obvious.  The current scheme is optimized for small, portable devices.
+
+# RTOS Integration
+**mqx_tasks.c** defines tasks controlled by the RTOS.  You probably want to keep the same task structure, regardless of RTOS, but you will have to modify the light weight event handling in this file to match your RTOS selection.  It should be fairly obvious in the code where this needs to occur.  Just search for 
+* _lwevent
+* _task_create
+* _task_destroy
+
+# Summary
+You should have no need to change any of the following:
+* magnetic.c
+* fusion.c
+* orientation.c
+* matrix.c
+* approximations.c
+
+These core functions are expected to be stable from one implementation to the next.  As much as possible, hardware and RTOS interactions have been abstracted in the layers described in the preceding sections.
+
+It is certainly possible that the structure defined here may evolve with time as additional ports are implemented.  Suggestions are welcome.
+
