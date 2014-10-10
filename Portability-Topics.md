@@ -9,7 +9,7 @@ The basic architecture of the fusion library is shown in the figure below.
 Let's start with hardware itself.  You will save yourself a lot of time and trouble if you review [Accelerometer placement - where and why](https://community.freescale.com/community/the-embedded-beat/blog/2012/08/01/accelerometer-placement--where-and-why) and [Magnetometer placement - where and why](https://community.freescale.com/community/the-embedded-beat/blog/2012/10/03/magnetometer-placement-where-and-why) _before_ you start your board design.  You also want to make sure that you align the X/Y/Z axes for each sensor on the board.  You can correct for misaligned sensors in the Hardware Abstraction Layer (or HAL) of your project, but why bother if you don't?  Also make sure that you've aligned those sensors to the "natural physical alignment" of whatever your product is.
 
 ## Hardware Interfaces
-These were generated using the Freescale Processor Expert (PE) tool.  Currently there are three:
+Hardware interfaces for the library were generated using the Freescale Processor Expert (PE) tool.  Currently there are three:
 
 1. I<sup>2</sup>C
 2. UART
