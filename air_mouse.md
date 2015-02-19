@@ -35,7 +35,7 @@ Figure 2 shows the board axis that should be used as a virtual pointer.  Once yo
 1. compute a 3D vector pz = [0,0,1] rotated by the same quaternion returned from the board
 1. baseline heading = ATAN2(px.y, px.x)
 1. save the sin and cosine of "-heading" = hSin and hCos. These will be used during pointer operations
-1. baselineInclination = ASIN(pz.z)
+1. baselineInclination = ASIN(pz.y)
 1. X=Y=0
 1. A separate drawCursor() function is responsible for translating the X,Y coordinates to Android Canvas coordinates. 
 
