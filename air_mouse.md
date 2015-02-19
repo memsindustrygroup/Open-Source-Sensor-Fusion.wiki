@@ -113,6 +113,11 @@ Figure 3 shows that to change the "X" coordinate of your pointer, you should rot
 * Inverting the board will give incorrect results
 * Selecting accelerometer only or magnetometer only options will result in a pointer with dead zones.  This is a fundamental limitation of the physics, and not a flaw in the algorithm.
 
+## Additional Materials
+
+Added 19 Feb 2015: The following two figures illustrate the geometric reasoning behind calculations for baseline heading and inclination for the air mouse design.
+![](images/airMouseBaselineHeading.jpg)
+![](images/airMouseBaselineInclination.jpg)
 <a rel="license" href="http://creativecommons.org/licenses/by/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/88x31.png" /></a><br /><span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">Air Mouse</span> by <a xmlns:cc="http://creativecommons.org/ns#" href="http://www.freescale.com" property="cc:attributionName" rel="cc:attributionURL">Freescale Semiconductor</a> is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.
 </BODY>
 </HTML>
