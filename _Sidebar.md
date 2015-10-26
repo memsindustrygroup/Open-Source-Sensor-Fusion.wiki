@@ -8,7 +8,7 @@
   * [Basics of Orientation: Part 2](OrientationPart2)
   * [Virtual Gyro](Virtual Gyro)
   * [How to do an air mouse](air_mouse)
-  * [Hard and soft iron magnetic compensation explained](https://community.freescale.com/community/the-embedded-beat/blog/2011/03/14/hard-and-soft-iron-magnetic-compensation-explained)
+  * [Hard and soft iron magnetic compensation explained](http://blogs.freescale.com/sensors/2011/03/hard-and-soft-iron-magnetic-compensation-explained/)
   * [Simple 3 and 6 Axis Algorithms](simple_algorithms)
 * [Frequently Asked Questions](faqs)
 * [Packet structure for the template programs](packet_structure)
